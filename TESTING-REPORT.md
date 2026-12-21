@@ -26,7 +26,7 @@ Pengujian algoritma dieksekusi secara otomatis pada terminal menggunakan runner 
 
 ### Perintah Eksekusi:
 ```bash
-node src/utils/sawEngine.test.mjs
+node frontend/src/utils/sawEngine.test.mjs
 ```
 
 ### Rincian Skenario & Hasil Pengujian:
@@ -76,14 +76,14 @@ node src/utils/sawEngine.test.mjs
 
 ## 3. Pengujian Kompilasi & Build Produksi
 
-- **Perintah**: `npm run build`
+- **Perintah**: `npm --prefix frontend run build`
 - **Runner**: Vite v6.1.0
 - **Hasil Log**:
   ```text
   ✓ 1615 modules transformed.
-  dist/index.html                   0.88 kB │ gzip:  0.50 kB
-  dist/assets/index-B_n55PYW.css   18.01 kB │ gzip:  3.92 kB
-  dist/assets/index-DkLOm8c8.js   292.30 kB │ gzip: 78.40 kB
+  frontend/dist/index.html                   0.88 kB │ gzip:  0.50 kB
+  frontend/dist/assets/index-B_n55PYW.css   18.01 kB │ gzip:  3.92 kB
+  frontend/dist/assets/index-DkLOm8c8.js   292.30 kB │ gzip: 78.40 kB
   ✓ built in 8.96s
   ```
 - **Kesimpulan**: Tidak ditemukan galat sintaksis, circular dependency, atau missing import. Status: **PASS**.

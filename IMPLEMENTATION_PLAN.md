@@ -19,7 +19,7 @@ Jika proyek telah berisi kode, gunakan struktur yang sesuai dan jangan membuat u
 ## 3. Struktur Target Front-end
 Usulan awal; sesuaikan setelah inspeksi:
 ```text
-src/
+frontend/src/
 ├── app/ (App.jsx, routes.jsx, providers.jsx)
 ├── assets/images/
 ├── components/ (ui, layout, forms, tables, feedback)

@@ -14,7 +14,7 @@ Proyek ini bertujuan membangun Sistem Pendukung Keputusan (SPK) berbasis web yan
 
 Pada tahapan Ujian Tengah Semester (UTS), pengembangan difokuskan pada:
 1. **Fondasi Arsitektur Frontend & UI/UX**: Dibangun menggunakan React 18 dan Vite 6 dengan desain responsif, palet warna elegan (hitam, putih, merah lembut), dan komponen terstandar.
-2. **Mesin Kalkulasi SAW Mandiri**: Logika matematis SAW dipisahkan secara murni dari lapisan antarmuka di `src/utils/sawEngine.js`, dengan presisi floating-point penuh, penanganan division-by-zero, normalisasi kriteria seragam, serta tie-breaking deterministik.
+2. **Mesin Kalkulasi SAW Mandiri**: Logika matematis SAW dipisahkan secara murni dari lapisan antarmuka di `frontend/src/utils/sawEngine.js`, dengan presisi floating-point penuh, penanganan division-by-zero, normalisasi kriteria seragam, serta tie-breaking deterministik.
 3. **Penyimpanan Terisolasi Sisi Klien**: Seluruh data master (potongan daging, masakan, kriteria, matriks keputusan, riwayat ber-snapshot, dan sesi admin) dikelola melalui `storageAdapter.js` menggunakan `localStorage` dengan label data **DEMO**.
 
 Dengan capaian seluruh 10 modul pada lapisan frontend berfungsi 100% dan algoritma SAW lulus uji acuan independen 100%, proyek telah **melampaui target kelayakan minimal 50% UTS**.

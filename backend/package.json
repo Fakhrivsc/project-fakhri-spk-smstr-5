@@ -1,0 +1,21 @@
+{
+  "name": "spk-daging-sapi-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "admin:create": "node --env-file=.env scripts/create-admin.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/env.js && node --check src/db/pool.js && node --check src/lib/logger.js && node --check src/lib/httpError.js && node --check src/lib/asyncHandler.js && node --check src/middleware/errorHandler.js && node --check src/middleware/requestLogger.js && node --check src/middleware/validateRequest.js && node --check src/middleware/security.js && node --check src/middleware/authenticateAdmin.js && node --check src/services/tokenService.js && node --check src/services/cookieService.js && node --check src/services/sawService.js && node --check src/services/historySnapshot.js && node --check src/services/reportRenderer.js && node --check src/repositories/userRepository.js && node --check src/repositories/cutRepository.js && node --check src/repositories/recipeRepository.js && node --check src/repositories/criteriaRepository.js && node --check src/repositories/matrixRepository.js && node --check src/repositories/historyRepository.js && node --check src/routes/health.js && node --check src/routes/auth.js && node --check src/routes/cuts.js && node --check src/routes/recipes.js && node --check src/routes/criteria.js && node --check src/routes/matrix.js && node --check src/routes/saw.js && node --check src/routes/history.js && node --check src/routes/reports.js && node --check src/domain/sawEngine.js && node --check src/domain/sawBenchmark.js && node --check scripts/create-admin.js && node --check test/sawEngine.test.js && node --check test/historySnapshot.test.js && node --check test/reportRenderer.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0",
+    "bcryptjs": "^3.0.2"
+  }
+}

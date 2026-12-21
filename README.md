@@ -46,8 +46,17 @@ Aplikasi ini dibangun menggunakan arsitektur web modern yang ringan, cepat, dan 
 | **Icon Library** | **lucide-react** (`^0.475.0`) | Ikon vektor SVG modern, ringan, dan seragam |
 | **Styling & Desain** | **Custom Modular CSS** | Design Tokens murni (CSS Variables) tanpa framework CSS besar, menghasilkan ukuran bundle sangat kecil (~81 KB JS gzipped, ~5 KB CSS) |
 | **Routing** | **Hash-based Router** | Navigasi SPA via `window.location.hash`, bebas dari galat 404 saat deep link di-refresh |
-| **Penyimpanan Data** | **Web Storage API (`localStorage`)** | Penyimpanan terisolasi dengan Adapter Pattern di sisi klien |
-| **Hosting Platform** | **Vercel** | CI/CD deployment otomatis dengan konfigurasi `vercel.json` |
+| **Frontend** | **React 18 + Vite 6** | Aplikasi berada di folder `frontend/`; mode DEMO memakai LocalStorage |
+| **Backend & Database** | **Express.js + MySQL (`mysql2`)** | API terpisah di folder `backend/`, query SQL langsung tanpa ORM |
+| **Integrasi** | **REST API `/api/v1`** | Frontend memakai backend bila `VITE_API_BASE_URL` dikonfigurasi |
+
+### Struktur direktori aplikasi
+
+```text
+frontend/  React + Vite, aset publik, konfigurasi frontend
+backend/   Express.js + mysql2, migrasi MySQL, tes backend
+docs root  PRD, panduan UI, dokumentasi modul, dan SOT proyek
+```
 
 ---
 
@@ -74,7 +83,7 @@ Aplikasi ini dibangun menggunakan arsitektur web modern yang ringan, cepat, dan 
    - Menyimpan hasil rekomendasi ke penyimpanan lokal.
    - Fitur arsip snapshot: parameter lama tidak terpengaruh jika data master kriteria diedit.
    - Filter dan pencarian riwayat.
-6. **Modul 6 — Login & Autentikasi Admin (Client-Side)**:
+6. **Modul 6 — Login & Autentikasi Admin**:
    - Form login administrator dengan toggle intip kata sandi.
    - Proteksi rute admin (`#/admin/*`) dan sesi logout yang aman.
 7. **Modul 7 — Dashboard Administrator**:
@@ -129,54 +138,54 @@ Metode SAW sering juga dikenal dengan istilah metode penjumlahan terbobot. Konse
 
 ---
 
-## 🔒 7. Batasan Sistem & Penggunaan Data Dummy (UTS Compliance)
+## 🔒 7. Batasan Sistem & Penggunaan Data DEMO
 
-Sesuai dengan ketentuan tugas Ujian Tengah Semester (UTS) mata kuliah Pemrograman Web 3:
-- **Arsitektur**: Aplikasi beroperasi secara **Frontend Only (100% Client-Side)**.
-- **Penyimpanan**: Menggunakan **Web Storage (`localStorage`)**, belum menggunakan database server terpusat.
-- **Data**: Menggunakan **Data Dummy** berlabel eksplisit **DEMO**. Data ini bukan klaim hasil uji laboratorium peternakan aktual, melainkan model percontohan untuk mendemonstrasikan algoritma SAW.
-- **Autentikasi**: Menggunakan *client-side mock session*. Kredensial akun administrator bawaan:
-  - **Username**: `admin`
-  - **Password**: `admin123`
-- **Rencana Lanjutan (UAS)**: Integrasi backend REST API (Node.js/Express) dan basis data relasional PostgreSQL telah dirancang pada dokumen `BACKEND-ROADMAP.md`.
+- **Mode DEMO**: Jika `VITE_API_BASE_URL` tidak diatur, frontend menggunakan data LocalStorage berlabel DEMO. Kredensial `admin` / `admin123` hanya berlaku pada mode DEMO lokal.
+- **Mode API**: Jika `VITE_API_BASE_URL` diatur, frontend memakai REST API Express.js dan MySQL. Backend tidak memakai kredensial admin bawaan; admin dibuat melalui perintah CLI backend.
+- **Data**: Data awal adalah demonstrasi, bukan data penelitian atau klaim hasil uji laboratorium peternakan.
+- **Offline**: Dalam mode API, gangguan koneksi ditampilkan; frontend tidak otomatis menyimpan perubahan ke LocalStorage.
+- **Deployment**: Konfigurasi dan deployment backend produksi tidak termasuk panduan lokal ini.
 
 ---
 
-## 💻 8. Cara Menjalankan Aplikasi Secara Lokal (Localhost)
+## 💻 8. Cara Menjalankan Frontend dan Backend Secara Lokal
 
 ### Prasyarat
-- Node.js versi 18.x atau 20.x (disarankan LTS)
-- Git terpasang di komputer
+- Node.js versi 20.6 atau lebih baru
+- Git dan MySQL 8.0.16+ untuk mode backend
 
-### Langkah Instalasi & Menjalankan:
-1. **Clone Repositori**:
-   ```bash
-   git clone https://github.com/Fakhrivsc/project-fakhri-spk-smstr-5.git
-   cd project-fakhri-spk-smstr-5
-   ```
-2. **Instal Dependensi**:
-   ```bash
-   npm install
-   ```
-3. **Jalankan Development Server**:
-   ```bash
-   npm run dev
-   ```
-4. **Buka di Peramban**:
-   Akses URL lokal yang ditampilkan pada terminal:
-   👉 **`http://localhost:5173/`** atau **`http://localhost:3000/`**
+### Frontend (terminal pertama)
 
-5. **Menjalankan Pengujian Unit SAW**:
-   ```bash
-   node src/utils/sawEngine.test.mjs
-   ```
+```bash
+cd frontend
+npm install
+# Opsional: salin .env.example menjadi .env untuk mengaktifkan backend API
+npm run dev
+```
 
-6. **Membangun Versi Produksi**:
-   ```bash
-   npm run build
-   ```
+Vite menampilkan URL lokal saat server berjalan (konfigurasi proyek menggunakan port 3000).
 
----
+Untuk mode backend, salin `frontend/.env.example` menjadi `frontend/.env` dan pastikan API tersedia pada URL `VITE_API_BASE_URL`. Tanpa konfigurasi tersebut, frontend berjalan menggunakan DEMO LocalStorage.
+
+### Backend (terminal kedua)
+
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+# Isi konfigurasi MySQL dan JWT_SECRET; tinjau dan terapkan migration secara terpisah
+npm run dev
+```
+
+Setelah database siap, buat admin pertama dengan `npm run admin:create`. Jangan arahkan backend ke database produksi tanpa persetujuan.
+
+### Pemeriksaan frontend
+
+```bash
+cd frontend
+node src/utils/sawEngine.test.mjs
+npm run build
+```---
 
 ## 👥 Pengembang
 
@@ -184,3 +193,4 @@ Sesuai dengan ketentuan tugas Ujian Tengah Semester (UTS) mata kuliah Pemrograma
 - **Email**: `miftahulkhairifakhri@gmail.com`
 - **Institusi**: STIKOM El Rahma Bogor
 - **Mata Kuliah**: Pemrograman Web 3 (Semester 5)
+

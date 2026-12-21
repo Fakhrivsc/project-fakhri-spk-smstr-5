@@ -17,9 +17,9 @@ Menjadi pintu masuk utama bagi pengguna publik dan penguji sistem, menyajikan in
 - **Preview Katalog Daging & Resep**: Menampilkan kartu ringkasan contoh potongan daging dan jenis masakan yang didukung.
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/landing/LandingPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/landing/LandingPage.jsx)
-- Layout: [`src/layouts/PublicLayout.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/layouts/PublicLayout.jsx)
-- Data Adapter: [`src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/services/storageAdapter.js)
+- Komponen: [`frontend/src/features/landing/LandingPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/landing/LandingPage.jsx)
+- Layout: [`frontend/src/layouts/PublicLayout.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/layouts/PublicLayout.jsx)
+- Data Adapter: [`frontend/src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/services/storageAdapter.js)
 
 ---
 
@@ -35,8 +35,8 @@ Menyediakan antarmuka interaktif bagi pengguna untuk memilih resep masakan sapi 
 - **Pemilihan Masakan**: Saat pengguna mengklik *"Pilih Masakan Ini & Analisis SAW"*, objek masakan disimpan ke `localStorage` dengan kunci `beefchoice_selected_recipe` dan pengguna dialihkan ke rute `#/recommendation`.
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/recipes/RecipeSelectionPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/recipes/RecipeSelectionPage.jsx)
-- Storage Service: [`src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/services/storageAdapter.js)
+- Komponen: [`frontend/src/features/recipes/RecipeSelectionPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/recipes/RecipeSelectionPage.jsx)
+- Storage Service: [`frontend/src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/services/storageAdapter.js)
 
 ---
 
@@ -62,8 +62,8 @@ Pusat logika komputasi murni yang mengeksekusi tahapan algoritma Simple Additive
 - **Formulasi Alasan Ilmiah**: Merumuskan justifikasi otomatis berdasarkan dua kriteria yang memberikan kontribusi skor terbesar bagi alternatif bersangkutan.
 
 ### 3. Berkas Implementasi Terkait
-- Engine Logika: [`src/utils/sawEngine.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/utils/sawEngine.js)
-- Test Suite: [`src/utils/sawEngine.test.mjs`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/utils/sawEngine.test.mjs)
+- Engine Logika: [`frontend/src/utils/sawEngine.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/utils/sawEngine.js)
+- Test Suite: [`frontend/src/utils/sawEngine.test.mjs`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/utils/sawEngine.test.mjs)
 
 ---
 
@@ -83,8 +83,8 @@ Menampilkan hasil keputusan akhir sistem kepada pengguna umum secara informatif,
 - **Dropdown Pemilih Masakan Dinamis**: Memungkinkan pengguna beralih jenis masakan secara langsung untuk melihat perubahan peringkat potongan daging secara real-time.
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/recommendations/RecommendationResultPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/recommendations/RecommendationResultPage.jsx)
-- Engine SAW: [`src/utils/sawEngine.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/utils/sawEngine.js)
+- Komponen: [`frontend/src/features/recommendations/RecommendationResultPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/recommendations/RecommendationResultPage.jsx)
+- Engine SAW: [`frontend/src/utils/sawEngine.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/utils/sawEngine.js)
 
 ---
 
@@ -101,8 +101,8 @@ Menyimpan dan mengelola arsip hasil perhitungan SAW sebelumnya baik untuk penggu
 - **Manajemen Arsip**: Menyediakan opsi penghapusan riwayat per baris dan pembersihan seluruh riwayat.
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/history/HistoryPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/history/HistoryPage.jsx)
-- Storage Adapter: [`src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/services/storageAdapter.js)
+- Komponen: [`frontend/src/features/history/HistoryPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/history/HistoryPage.jsx)
+- Storage Adapter: [`frontend/src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/services/storageAdapter.js)
 
 ---
 
@@ -119,9 +119,9 @@ Mengamankan akses menuju modul-modul pengelolaan data sistem (panel administrato
 - **Mekanisme Keluar (*Logout*)**: Menghapus data sesi autentikasi dan mengembalikan status navigasi ke mode publik.
 
 ### 3. Berkas Implementasi Terkait
-- Halaman Login: [`src/features/auth/LoginPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/auth/LoginPage.jsx)
-- Penjaga Rute: [`src/app/App.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/app/App.jsx)
-- Layout Admin: [`src/layouts/AdminLayout.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/layouts/AdminLayout.jsx)
+- Halaman Login: [`frontend/src/features/auth/LoginPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/auth/LoginPage.jsx)
+- Penjaga Rute: [`frontend/src/app/App.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/app/App.jsx)
+- Layout Admin: [`frontend/src/layouts/AdminLayout.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/layouts/AdminLayout.jsx)
 
 ---
 
@@ -137,8 +137,8 @@ Pusat kendali dan tinjauan ringkas metrik sistem bagi administrator.
 - **Tombol Pemulihan Data (*Reset DEMO*)**: Tombol untuk mengembalikan seluruh dataset ke kondisi awal jika administrator selesai bereksperimen mengubah data.
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/dashboard/DashboardPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/dashboard/DashboardPage.jsx)
-- Storage Adapter: [`src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/services/storageAdapter.js)
+- Komponen: [`frontend/src/features/dashboard/DashboardPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/dashboard/DashboardPage.jsx)
+- Storage Adapter: [`frontend/src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/services/storageAdapter.js)
 
 ---
 
@@ -159,8 +159,8 @@ Menyediakan operasi CRUD (*Create, Read, Update, Delete*) untuk mengelola entita
   - Perubahan tersimpan secara persisten pada `localStorage`.
 
 ### 3. Berkas Implementasi Terkait
-- Manajemen Daging: [`src/features/beef-cuts/BeefCutsPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/beef-cuts/BeefCutsPage.jsx)
-- Manajemen Masakan: [`src/features/recipes/RecipeManagementPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/recipes/RecipeManagementPage.jsx)
+- Manajemen Daging: [`frontend/src/features/beef-cuts/BeefCutsPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/beef-cuts/BeefCutsPage.jsx)
+- Manajemen Masakan: [`frontend/src/features/recipes/RecipeManagementPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/recipes/RecipeManagementPage.jsx)
 
 ---
 
@@ -181,7 +181,7 @@ Mengelola parameter kriteria penilaian, penentuan sifat Benefit/Cost, pembobotan
 - **Pengaturan Matriks Keputusan ($X$)**: Tabel masukan interaktif untuk menentukan skor penilaian alternatif terhadap kriteria (skala 1 - 5).
 
 ### 3. Berkas Implementasi Terkait
-- Komponen: [`src/features/criteria/CriteriaPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/criteria/CriteriaPage.jsx)
+- Komponen: [`frontend/src/features/criteria/CriteriaPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/criteria/CriteriaPage.jsx)
 
 ---
 
@@ -206,6 +206,6 @@ Menyediakan transparansi kalkulasi matematis langkah-demi-langkah bagi auditor/a
   - Fitur Cetak / Simpan PDF: Memanfaatkan dialog `window.print()` yang dioptimalkan dengan aturan `@media print` sehingga seluruh tombol, navbar, dan sidebar otomatis tersembunyi.
 
 ### 3. Berkas Implementasi Terkait
-- Simulator: [`src/features/saw/SawCalculationPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/saw/SawCalculationPage.jsx)
-- Laporan: [`src/features/reports/ReportsPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/features/reports/ReportsPage.jsx)
+- Simulator: [`frontend/src/features/saw/SawCalculationPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/saw/SawCalculationPage.jsx)
+- Laporan: [`frontend/src/features/reports/ReportsPage.jsx`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/features/reports/ReportsPage.jsx)
 

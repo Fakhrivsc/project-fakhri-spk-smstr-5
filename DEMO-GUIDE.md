@@ -8,18 +8,19 @@ Panduan ini disusun khusus untuk mempersiapkan demonstrasi aplikasi pada pelaksa
 ## 1. Persiapan Lingkungan & Menjalankan Aplikasi
 
 ### A. Prasyarat Sistem
-- **Node.js**: Versi 18.x atau 20.x (disarankan LTS).
+- **Node.js**: Versi 20.6 atau lebih baru.
 - **Peramban Web**: Google Chrome, Mozilla Firefox, Microsoft Edge, atau Safari versi modern.
 - **Terminal / Shell**: PowerShell, Command Prompt, atau Terminal Bash.
 
 ### B. Langkah Instalasi Dependensi
-Buka terminal pada direktori proyek (`c:\SPK-Daging-Sapi-SAW-SOT-Final`) dan jalankan:
+Buka terminal pada direktori proyek, masuk ke folder `frontend`, lalu instal dependensi:
 ```bash
+cd frontend
 npm install
 ```
 
 ### C. Menjalankan Aplikasi di Localhost
-Jalankan server pengembangan Vite:
+Jalankan server pengembangan Vite dari folder `frontend`:
 ```bash
 npm run dev
 ```
@@ -27,13 +28,13 @@ Terminal akan menampilkan output seperti berikut:
 ```text
   VITE v6.1.0  ready in 320 ms
 
-  ➜  Local:   http://localhost:5173/
+  ➜  Local:   http://localhost:3000/
   ➜  Network: use --host to expose
   ➜  press h + enter to show help
 ```
 
 Akses aplikasi pada peramban melalui URL:
-👉 **`http://localhost:5173/`**
+👉 **`http://localhost:3000/`**
 
 ---
 
@@ -183,7 +184,7 @@ Jika dosen penguji ingin melihat pembuktian kode unit test otomatis:
 1. Buka terminal baru tanpa mematikan server Vite.
 2. Jalankan perintah:
    ```bash
-   node src/utils/sawEngine.test.mjs
+   node frontend/src/utils/sawEngine.test.mjs
    ```
 3. Tunjukkan bahwa kelima skenario pengujian unit SAW (uji manual, validasi total bobot, deteksi pembagian nol, nilai seragam, dan aturan seri) lulus dengan status **PASS 100%**.
 

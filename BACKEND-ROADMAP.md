@@ -183,7 +183,7 @@ Seluruh komunikasi antara frontend dan backend akan melalui antarmuka REST API d
 
 ## 4. Strategi Migrasi Tanpa Merusak Frontend
 
-Frontend saat ini telah dirancang dengan pola *Adapter Pattern* terisolasi pada [`src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/src/services/storageAdapter.js).
+Frontend saat ini telah dirancang dengan pola *Adapter Pattern* terisolasi pada [`frontend/src/services/storageAdapter.js`](file:///c:/SPK-Daging-Sapi-SAW-SOT-Final/frontend/src/services/storageAdapter.js).
 
 Proses migrasi dapat dilakukan dengan tahapan transisi mulus:
 1. **Fase Transisi**: Mengubah fungsi-fungsi di dalam `storageAdapter.js` dari pembacaan `localStorage` menjadi pemanggilan HTTP API asinkron (`fetch('/api/v1/...')`).
