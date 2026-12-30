@@ -53,6 +53,7 @@ async function main() {
     password: config.database.password,
     database: config.database.name,
     connectionLimit: config.database.connectionLimit,
+    ssl: config.database.ssl,
   });
 
   const readline = createInterface({ input: stdin, output: stdout });

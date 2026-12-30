@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Sliders,
   Plus,
@@ -6,11 +6,8 @@ import {
   Trash2,
   CheckCircle2,
   AlertTriangle,
-  RotateCcw,
   Save,
-  HelpCircle,
-  TableProperties,
-  Sparkles
+  TableProperties
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { Card, CardHeader, CardBody, CardFooter } from '../../components/ui/Card';
@@ -98,37 +95,6 @@ export default function CriteriaPage() {
     } catch (error) { showToast(error.message, 'error'); }
   };
 
-  // Presets
-  const applyPreset = (presetName) => {
-    let newWeights = {};
-    if (presetName === 'steak') {
-      // Prioritaskan keempukan tinggi
-      newWeights = { 'crit-1': 45, 'crit-2': 15, 'crit-3': 15, 'crit-4': 25 };
-    } else if (presetName === 'rendang') {
-      // Prioritaskan ketahanan rebusan & bumbu
-      newWeights = { 'crit-1': 15, 'crit-2': 15, 'crit-3': 40, 'crit-4': 30 };
-    } else if (presetName === 'sop') {
-      // Prioritaskan lemak kaldu & ketahanan
-      newWeights = { 'crit-1': 20, 'crit-2': 30, 'crit-3': 25, 'crit-4': 25 };
-    } else {
-      // Default Seimbang
-      newWeights = { 'crit-1': 30, 'crit-2': 20, 'crit-3': 25, 'crit-4': 25 };
-    }
-
-    const presetValues = ['crit-1', 'crit-2', 'crit-3', 'crit-4'].map((id) => newWeights[id]);
-    const rawPreset = criteria.map((criterion, index) => presetValues[index] ?? Number(weightsDraft[criterion.id] || 0));
-    const presetTotal = rawPreset.reduce((sum, value) => sum + value, 0) || 100;
-    let assignedPercent = 0;
-    const mappedWeights = Object.fromEntries(criteria.map((criterion, index) => {
-      const percent = index === criteria.length - 1 ? 100 - assignedPercent : Math.round(rawPreset[index] * 100 / presetTotal);
-      assignedPercent += percent;
-      return [criterion.id, percent];
-    }));
-    setWeightsDraft(mappedWeights);
-    setIsEditingWeights(true);
-    showToast(`Preset bobot "${presetName.toUpperCase()}" dimuat ke formulir draft!`, 'info');
-  };
-
   // Add / Edit Criteria
   const handleOpenAdd = () => {
     setEditingCriteria(null);
@@ -136,7 +102,7 @@ export default function CriteriaPage() {
       code: `C${criteria.length + 1}`,
       name: '',
       attribute: 'Benefit',
-      weight: 10,
+      weight: criteria.length === 0 ? 100 : 10,
       scale: '1 - 5',
       description: '',
     });
@@ -199,7 +165,7 @@ export default function CriteriaPage() {
 
   // Matrix Cell Edit
   const handleMatrixCellChange = (cutId, critId, val) => {
-    const num = Math.max(1, Math.min(5, parseFloat(val) || 1));
+    const num = val === '' ? '' : Number(val);
     const updated = {
       ...matrix,
       [cutId]: {
@@ -229,7 +195,6 @@ export default function CriteriaPage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <strong>{row.name}</strong>
-            <span className="badge-demo">DEMO</span>
           </div>
           <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', display: 'block', maxWidth: '340px', lineHeight: 1.4 }}>
             {row.description}
@@ -303,9 +268,9 @@ export default function CriteriaPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">METODE SAW (PRD 4.4 & 5)</span>
+            <span className="badge-tag">METODE SAW (PRD 4.4 & 5)</span>
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-              Fase D Terverifikasi
+              Kelola parameter penilaian
             </span>
           </div>
           <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Manajemen Kriteria & Pembobotan SAW</h2>
@@ -349,25 +314,6 @@ export default function CriteriaPage() {
           }
         />
         <CardBody style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* Preset Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', padding: '12px 16px', backgroundColor: 'var(--color-page-gray)', borderRadius: 'var(--radius-sm)' }}>
-            <span style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, color: 'var(--color-text-primary)' }}>
-              Muat Preset Cepat:
-            </span>
-            <Button variant="secondary" size="sm" onClick={() => applyPreset('steak')}>
-              Preset Steak (Fokus Empuk)
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => applyPreset('rendang')}>
-              Preset Rendang (Fokus Tahan Rebus)
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => applyPreset('sop')}>
-              Preset Sop (Fokus Lemak Kaldu)
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => applyPreset('default')}>
-              Reset Default Seimbang
-            </Button>
-          </div>
-
           {/* Quick Adjust Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
             {criteria.map((c) => {
@@ -455,7 +401,6 @@ export default function CriteriaPage() {
         <CardHeader
           title={`Daftar Master Kriteria SAW (${criteria.length} Kriteria)`}
           subtitle="Kriteria evaluasi dan karakteristik matematis untuk normalisasi"
-          action={<span className="badge-demo">DATA ACUAN DEMO</span>}
         />
         <CardBody style={{ padding: 0 }}>
           <Table columns={columns} data={criteria} />
@@ -510,14 +455,14 @@ export default function CriteriaPage() {
                         </span>
                       </td>
                       {criteria.map((c) => {
-                        const cellVal = cutRow[c.id] !== undefined ? cutRow[c.id] : 3;
+                        const cellVal = cutRow[c.id] ?? '';
                         return (
                           <td key={c.id} style={{ textAlign: 'center' }}>
                             <input
                               type="number"
                               min="1"
                               max="5"
-                              step="1"
+                              step="0.01"
                               value={cellVal}
                               onChange={(e) => handleMatrixCellChange(cut.id, c.id, e.target.value)}
                               className="form-input"

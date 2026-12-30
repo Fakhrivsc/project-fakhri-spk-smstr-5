@@ -13,13 +13,9 @@ import SawCalculationPage from '../features/saw/SawCalculationPage';
 import RecommendationResultPage from '../features/recommendations/RecommendationResultPage';
 import HistoryPage from '../features/history/HistoryPage';
 import ReportsPage from '../features/reports/ReportsPage';
-import DesignSystemShowcase from './DesignSystemShowcase';
-import { Card, CardHeader, CardBody, CardFooter } from '../components/ui/Card';
-import { Badge } from '../components/ui/Input';
+import { Card, CardHeader, CardBody } from '../components/ui/Card';
 import Button from '../components/ui/Button';
-import Table from '../components/tables/Table';
 import { storageAdapter } from '../services/storageAdapter';
-import { Sliders, Calculator, History, FileText, Settings, ArrowRight, RotateCcw, Award } from 'lucide-react';
 
 function MainAppContent() {
   const { showToast } = useToast();
@@ -83,37 +79,6 @@ function MainAppContent() {
     }
   };
 
-  // Helper placeholder for future phases
-  const renderPhasePlaceholder = (title, phaseCode, phaseDescription, nextTarget) => (
-    <Card>
-      <CardHeader
-        title={title}
-        subtitle={`Modul ini disiapkan untuk ${phaseCode} sesuai IMPLEMENTATION_PLAN.md`}
-        action={<span className="badge-demo">{phaseCode}</span>}
-      />
-      <CardBody>
-        <div style={{ padding: '24px', backgroundColor: 'var(--color-page-gray)', borderRadius: 'var(--radius-card)', border: '1px dashed var(--color-border)' }}>
-          <h4 style={{ marginBottom: '8px', color: 'var(--color-text-primary)' }}>
-            Status: Menunggu Persetujuan Fase Terjadwal
-          </h4>
-          <p style={{ marginBottom: '16px', lineHeight: 1.6, maxWidth: '640px' }}>
-            {phaseDescription}
-          </p>
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <Button variant="primary" size="sm" onClick={() => navigate('#/admin/dashboard')}>
-              Kembali ke Dashboard
-            </Button>
-            {nextTarget && (
-              <Button variant="secondary" size="sm" onClick={() => navigate(nextTarget)}>
-                Buka Menu Lain
-              </Button>
-            )}
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-
   // Render Admin subpages
   if (isAdminRoute) {
     // Client-side authentication barrier
@@ -121,7 +86,7 @@ function MainAppContent() {
       return (
         <PublicLayout currentPath={currentPath} onNavigate={navigate}>
           <div style={{ textAlign: 'center', paddingTop: '24px' }}>
-            <span className="badge-demo">AUTENTIKASI ADMINISTRATOR DIPERLUKAN</span>
+            <span className="badge">AUTENTIKASI ADMINISTRATOR DIPERLUKAN</span>
           </div>
           <LoginPage onNavigate={navigate} />
         </PublicLayout>
@@ -154,24 +119,13 @@ function MainAppContent() {
       case '#/admin/settings':
         content = (
           <Card>
-            <CardHeader title="Pengaturan & Dataset Sistem" subtitle={storageAdapter.isRemote() ? 'Data sistem berasal dari backend API' : 'Kelola dataset DEMO lokal'} />
+            <CardHeader title="Pengaturan & Dataset Sistem" subtitle="Koneksi penyimpanan menggunakan backend API" />
             <CardBody style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{ padding: '16px', backgroundColor: 'var(--color-page-gray)', borderRadius: 'var(--radius-card)', border: '1px solid var(--color-border)' }}>
-                <h4 style={{ marginBottom: '6px' }}>Status Penyimpanan: {storageAdapter.isRemote() ? 'Backend API (server authoritative)' : 'LocalStorage Adapter (DEMO lokal)'}</h4>
+                <h4 style={{ marginBottom: '6px' }}>Status Penyimpanan: Backend API</h4>
                 <p style={{ fontSize: 'var(--font-size-sm)', marginBottom: '16px' }}>
-                  {storageAdapter.isRemote() ? 'Perubahan tersimpan melalui backend. Saat backend tidak tersedia, aplikasi menampilkan error dan tidak menyimpan perubahan offline.' : 'Perubahan tersimpan di peramban sebagai data DEMO dan dapat dikembalikan ke nilai acuan.'}
+                  Perubahan tersimpan melalui backend. Saat backend tidak tersedia, aplikasi menampilkan error dan tidak menyimpan perubahan secara lokal.
                 </p>
-                {!storageAdapter.isRemote() && <Button
-                  variant="danger"
-                  size="sm"
-                  iconLeft={RotateCcw}
-                  onClick={() => {
-                    storageAdapter.resetAllDemoData();
-                    showToast('Seluruh data DEMO berhasil di-reset ke nilai awal default!', 'success');
-                  }}
-                >
-                  Reset Semua Data ke Default DEMO
-                </Button>}
               </div>
             </CardBody>
           </Card>

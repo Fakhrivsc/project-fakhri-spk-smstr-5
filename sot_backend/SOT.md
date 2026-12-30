@@ -24,7 +24,8 @@ Mendefinisikan ruang lingkup backend API/database untuk aplikasi SPK pemilihan p
 - Gunakan kontrak endpoint dan payload di `docs/API_SPECH.md`.
 - Perhitungan SAW terpisah dari route, database, dan UI; patuh PRD dan simpan seluruh parameter hasil pada snapshot.
 - Aturan seri mesin SAW: preferensi dibandingkan dengan toleransi `1e-9`; seri membandingkan kontribusi terbobot tertinggi, lalu kode alternatif menaik.
-- Integrasi frontend melalui `frontend/src/services/storageAdapter.js`: API aktif hanya jika `VITE_API_BASE_URL` dikonfigurasi; tanpa konfigurasi aplikasi memakai dataset DEMO LocalStorage. Dalam mode API server adalah sumber kebenaran, error koneksi ditampilkan, tanpa antrean offline atau fallback lokal otomatis.
+- Frontend melalui `frontend/src/services/storageAdapter.js` selalu memakai API sebagai sumber data. `VITE_API_BASE_URL` wajib; konfigurasi kosong atau gangguan koneksi harus ditampilkan sebagai error tanpa penyimpanan fallback lokal.
+- Migration tidak mengisi data katalog atau kriteria. Tidak ada akun default; admin membuat data melalui CLI, lalu mengelola katalog melalui aplikasi.
 
 ## Skema konseptual
 

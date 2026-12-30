@@ -1,7 +1,6 @@
-// Acuan independen dipertahankan dari perhitungan manual di src/utils/sawEngine.test.mjs.
-// Dataset ini berlabel DEMO; bukan data penelitian aktual.
+// Fixture terisolasi untuk unit test. Dataset ini tidak dipakai oleh runtime aplikasi.
 export const INDEPENDENT_BENCHMARK = Object.freeze({
-  description: 'Dataset Acuan Manual Independen SPK Daging Sapi SAW (DEMO)',
+  description: 'Fixture perhitungan manual independen untuk unit test SAW',
   alternatives: [
     { id: 'cut-1', code: 'A1', name: 'Has Dalam (Tenderloin)' },
     { id: 'cut-2', code: 'A2', name: 'Has Luar (Sirloin)' },

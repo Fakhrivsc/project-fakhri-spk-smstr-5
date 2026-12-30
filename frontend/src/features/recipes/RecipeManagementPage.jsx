@@ -104,7 +104,6 @@ export default function RecipeManagementPage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <strong>{row.name}</strong>
-            {!storageAdapter.isRemote() && <span className="badge-demo">DEMO</span>}
           </div>
           <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', display: 'block', maxWidth: '300px', lineHeight: 1.4 }}>
             {row.description}
@@ -162,7 +161,6 @@ export default function RecipeManagementPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">MASTER DATA MASAKAN{storageAdapter.isRemote() ? '' : ' (DEMO)'}</span>
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
               PRD.md 4.3
             </span>

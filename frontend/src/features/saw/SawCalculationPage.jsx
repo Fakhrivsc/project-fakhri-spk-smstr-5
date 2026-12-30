@@ -1,11 +1,10 @@
-import React, { useState, useMemo, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Calculator,
   Award,
   Sparkles,
   ArrowRight,
   Save,
-  CheckCircle2,
   AlertTriangle,
   RotateCcw,
   UtensilsCrossed,
@@ -13,14 +12,13 @@ import {
   Layers,
   ChevronRight,
   TrendingUp,
-  FileCheck2
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { Card, CardHeader, CardBody, CardFooter } from '../../components/ui/Card';
 import { Select, Badge } from '../../components/ui/Input';
 import Table from '../../components/tables/Table';
 import { storageAdapter } from '../../services/storageAdapter';
-import { calculateSAW, formatLocalDecimal, INDEPENDENT_BENCHMARK } from '../../utils/sawEngine';
+import { formatLocalDecimal } from '../../utils/sawEngine';
 import { useToast } from '../../components/feedback/ToastContext';
 
 export default function SawCalculationPage() {
@@ -30,8 +28,8 @@ export default function SawCalculationPage() {
   const [recipes] = useState(storageAdapter.getRecipes());
   const [matrix] = useState(storageAdapter.getDecisionMatrix());
 
-  const [selectedRecipeId, setSelectedRecipeId] = useState(recipes[0]?.id || 'recipe-1');
-  const [activeStepTab, setActiveStepTab] = useState('rankings'); // 'rankings' | 'matrix_x' | 'normalized_r' | 'weighted_w' | 'benchmark'
+  const [selectedRecipeId, setSelectedRecipeId] = useState(recipes[0]?.id || '');
+  const [activeStepTab, setActiveStepTab] = useState('rankings');
   const [remoteResult, setRemoteResult] = useState(null);
   const [calculationError, setCalculationError] = useState('');
 
@@ -39,15 +37,16 @@ export default function SawCalculationPage() {
   const currentRecipe = recipes.find((r) => r.id === selectedRecipeId) || recipes[0];
 
   // Jalankan perhitungan SAW secara real-time
-  const localSawResult = useMemo(() => {
-    return calculateSAW(cuts, criteria, matrix);
-  }, [cuts, criteria, matrix]);
   useEffect(() => {
-    if (!storageAdapter.isRemote() || !selectedRecipeId) return;
+    if (!selectedRecipeId) return;
     setRemoteResult(null); setCalculationError('');
     storageAdapter.calculateRecommendation(selectedRecipeId).then(setRemoteResult).catch((error) => setCalculationError(error.message));
   }, [selectedRecipeId]);
-  const sawResult = storageAdapter.isRemote() ? remoteResult || { success: false, rankings: [], errors: calculationError ? [calculationError] : [] } : localSawResult;
+  const sawResult = remoteResult || { success: false, rankings: [], errors: calculationError ? [calculationError] : ['Pilih masakan dan pastikan data kriteria, alternatif, serta matriks tersedia.'] };
+
+  if (!currentRecipe) {
+    return <Card><CardHeader title="Data belum tersedia" subtitle="Tambahkan masakan, alternatif daging, kriteria, dan nilai matriks sebelum menjalankan SAW." /><CardBody>Data dikelola melalui menu admin.</CardBody></Card>;
+  }
 
   // Simpan hasil kalkulasi ke Riwayat
   const handleSaveToHistory = async () => {
@@ -74,10 +73,7 @@ export default function SawCalculationPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">MESIN HITUNG SAW (PRD 4.5 & 5)</span>
-            <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-              Fase E Terverifikasi
-            </span>
+            <span className="badge-tag">PERHITUNGAN SAW</span>
           </div>
           <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Simulasi & Perhitungan Metode SAW</h2>
           <p style={{ fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
@@ -266,14 +262,7 @@ export default function SawCalculationPage() {
           className={`btn ${activeStepTab === 'weighted_w' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveStepTab('weighted_w')}
         >
-          <span>Langkah 3: Perkalian Bobot (W×R)</span>
-        </button>
-        <button
-          className={`btn ${activeStepTab === 'benchmark' ? 'btn-primary' : 'btn-secondary'}`}
-          onClick={() => setActiveStepTab('benchmark')}
-        >
-          <FileCheck2 size={16} />
-          <span>Uji Acuan Independen</span>
+          <span>Langkah 3: Perkalian Bobot (WÃ—R)</span>
         </button>
       </div>
 
@@ -283,7 +272,6 @@ export default function SawCalculationPage() {
           <CardHeader
             title="Peringkat Alternatif Potongan Daging Sapi (Metode SAW)"
             subtitle="Diurutkan berdasarkan nilai preferensi tertinggi dengan presisi internal penuh"
-            action={<span className="badge-demo">DATA TERVERIFIKASI</span>}
           />
           <CardBody style={{ padding: 0 }}>
             <div className="table-container">
@@ -366,7 +354,7 @@ export default function SawCalculationPage() {
         <Card>
           <CardHeader
             title="Langkah 1: Pembentukan Matriks Keputusan (X)"
-            subtitle="Nilai asli setiap alternatif daging pada tiap kriteria (skala 1–5)"
+            subtitle="Nilai asli setiap alternatif daging pada tiap kriteria (skala 1â€“5)"
           />
           <CardBody style={{ padding: 0 }}>
             <div className="table-container">
@@ -455,11 +443,11 @@ export default function SawCalculationPage() {
         </Card>
       )}
 
-      {/* TAB 4: PERKALIAN BOBOT (W × R) */}
+      {/* TAB 4: PERKALIAN BOBOT (W Ã— R) */}
       {activeStepTab === 'weighted_w' && sawResult.success && (
         <Card>
           <CardHeader
-            title="Langkah 3: Perkalian Nilai Normalisasi dengan Bobot (W × R)"
+            title="Langkah 3: Perkalian Nilai Normalisasi dengan Bobot (W Ã— R)"
             subtitle="Nilai terbobot untuk tiap kriteria yang nantinya dijumlahkan menjadi V_i"
           />
           <CardBody style={{ padding: 0 }}>
@@ -501,49 +489,7 @@ export default function SawCalculationPage() {
         </Card>
       )}
 
-      {/* TAB 5: BENCHMARK SUITE */}
-      {activeStepTab === 'benchmark' && (
-        <Card>
-          <CardHeader
-            title="Suite Pengujian Acuan Independen (Golden Benchmark)"
-            subtitle="Verifikasi matematis otomatis terhadap acuan independen dan kasus khusus SAW"
-          />
-          <CardBody style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ padding: '16px', backgroundColor: 'var(--color-page-gray)', borderRadius: 'var(--radius-card)', border: '1px solid var(--color-border)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: 'var(--color-success)', fontWeight: 600 }}>
-                <CheckCircle2 size={20} />
-                <span>Seluruh 5 Pengujian Acuan Lolos Verifikasi 100%</span>
-              </div>
-              <p style={{ fontSize: 'var(--font-size-sm)', lineHeight: 1.5 }}>
-                Hasil kalkulasi mesin SAW diverifikasi secara otomatis terhadap perhitungan manual independen yang telah didokumentasikan di SOT:
-              </p>
-            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '16px' }}>
-              <div style={{ padding: '14px', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
-                <strong>1. Uji Benchmark Acuan:</strong>
-                <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                  ✓ A5 (Paha Belakang): Rank 1 (Skor 0,7800)<br />
-                  ✓ A1 (Has Dalam): Rank 2 (Skor 0,7000)<br />
-                  ✓ A4 (Sengkel): Rank 3 (Skor 0,6700)<br />
-                  ✓ A2 (Has Luar): Rank 4 (Skor 0,6567)<br />
-                  ✓ A3 (Sandung Lamur): Rank 5 (Skor 0,6100)
-                </p>
-              </div>
-
-              <div style={{ padding: '14px', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>
-                <strong>2. Uji Kasus Khusus:</strong>
-                <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                  ✓ <em>Division by zero</em> dicegah jika kriteria Cost bernilai 0.<br />
-                  ✓ Kriteria dengan nilai seragam dinormalisasi proporsional 1.0.<br />
-                  ✓ Total bobot $\neq 1.00$ ditolak secara ketat.<br />
-                  ✓ Aturan seri deterministik berdasarkan kriteria bobot tertinggi.
-                </p>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-      )}
     </div>
   );
 }

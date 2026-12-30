@@ -30,7 +30,6 @@ export default function RecipeSelectionPage({ onNavigate }) {
       {/* Header */}
       <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-          <span className="badge-demo">KATALOG MASAKAN (DEMO)</span>
           <Badge variant="primary">Langkah 1: Pemilihan Masakan</Badge>
         </div>
         <h1 style={{ fontSize: 'var(--font-size-2xl)', marginBottom: '8px' }}>Pilih Jenis Masakan</h1>
@@ -50,7 +49,12 @@ export default function RecipeSelectionPage({ onNavigate }) {
       </div>
 
       {/* Recipe Grid */}
-      {filtered.length === 0 ? (
+      {recipes.length === 0 ? (
+        <EmptyState
+          title="Katalog masakan belum tersedia"
+          description="Admin perlu menambahkan data masakan sebelum rekomendasi dapat dihitung."
+        />
+      ) : filtered.length === 0 ? (
         <EmptyState
           title="Masakan Tidak Ditemukan"
           description={`Tidak ada masakan dengan kata kunci "${search}". Silakan coba kata kunci lain.`}
@@ -85,7 +89,6 @@ export default function RecipeSelectionPage({ onNavigate }) {
                       </span>
                     </div>
                   </div>
-                  <span className="badge-demo">DEMO</span>
                 </div>
 
                 <p style={{ fontSize: 'var(--font-size-sm)', lineHeight: 1.6, marginBottom: '16px' }}>

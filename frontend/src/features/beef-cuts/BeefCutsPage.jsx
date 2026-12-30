@@ -119,7 +119,6 @@ export default function BeefCutsPage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <strong>{row.name}</strong>
-            <span className="badge-demo">DEMO</span>
           </div>
           <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
             Cocok: {row.bestUses}
@@ -184,7 +183,6 @@ export default function BeefCutsPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">MASTER DATA ALTERNATIF (DEMO)</span>
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
               PRD.md 4.2
             </span>

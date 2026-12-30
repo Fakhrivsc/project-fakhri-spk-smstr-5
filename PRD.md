@@ -30,10 +30,10 @@ Akun pengguna selain admin bersifat opsional. Proteksi admin harus ditegakkan di
 ### 4.2 Manajemen bagian daging
 - CRUD: tambah, lihat, ubah, hapus.
 - Data nama, karakteristik, tekstur, tingkat lemak, dan kegunaan.
-- Data awal: has dalam, has luar, sandung lamur, sengkel, paha belakang.
+- Tidak ada data awal buatan aplikasi. Admin memasukkan data yang telah ditetapkan dan ditinjau.
 
 ### 4.3 Jenis masakan
-- Rendang, steak, sate, sop, semur, dan tumisan.
+- Admin mengelola nama, deskripsi, metode, dan petunjuk karakter daging untuk setiap jenis masakan.
 - Menampilkan rekomendasi potongan daging yang sesuai.
 - Admin dapat mengelola daftar masakan.
 
@@ -93,7 +93,7 @@ Validasi:
 - Validasi sisi klien dan server.
 - Autentikasi/otorisasi yang sesuai.
 - Perhitungan konsisten dan dapat diuji ulang.
-- Data demonstrasi tidak boleh disajikan sebagai data aktual.
+- Data katalog, kriteria, bobot, dan skor harus berasal dari sumber proyek yang ditinjau; aplikasi tidak boleh mengisi atau mengklaim data contoh sebagai data aktual.
 
 ## 8. Kriteria Penerimaan
 - Admin mengelola data sesuai hak akses.
@@ -106,9 +106,9 @@ Validasi:
 
 ## 9. Batasan dan Keputusan Terbuka
 - React + Vite untuk front-end.
-- Backend/database diputuskan setelah inspeksi repository.
+- Backend: Express.js; database: MySQL melalui `mysql2`, tanpa ORM.
 - Nilai alternatif dan bobot harus ditetapkan serta didokumentasikan.
-- Data demonstrasi diberi label DEMO.
+- Database tidak memiliki seed data atau akun default.
 - Rekomendasi adalah hasil model penilaian, bukan jaminan hasil masakan.
 
 ## 10. Di Luar Ruang Lingkup

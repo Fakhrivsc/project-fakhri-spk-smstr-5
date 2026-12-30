@@ -12,6 +12,13 @@ const readRequired = (name, env) => {
   return value;
 };
 
+const readBoolean = (name, value, fallback = false) => {
+  if (value === undefined || value === '') return fallback;
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  throw new Error(`${name} harus bernilai true atau false.`);
+};
+
 export function loadConfig(env = process.env) {
   const nodeEnv = env.NODE_ENV || 'development';
   if (!['development', 'test', 'production'].includes(nodeEnv)) {
@@ -36,6 +43,9 @@ export function loadConfig(env = process.env) {
   if (nodeEnv !== 'production' && cookieSameSite === 'None') {
     throw new Error('COOKIE_SAME_SITE=None hanya dapat digunakan saat NODE_ENV=production.');
   }
+  const databaseSslEnabled = readBoolean('DB_SSL_ENABLED', env.DB_SSL_ENABLED, false);
+  const databaseSslCa = env.DB_SSL_CA?.trim() || undefined;
+  if (databaseSslCa && !databaseSslEnabled) throw new Error('DB_SSL_CA hanya dapat diisi jika DB_SSL_ENABLED=true.');
 
   return Object.freeze({
     nodeEnv,
@@ -50,6 +60,9 @@ export function loadConfig(env = process.env) {
       password: env.DB_PASSWORD ?? '',
       name: readRequired('DB_NAME', env),
       connectionLimit: readInteger('DB_CONNECTION_LIMIT', env.DB_CONNECTION_LIMIT || '10', { min: 1, max: 100 }),
+      ssl: databaseSslEnabled
+        ? Object.freeze({ rejectUnauthorized: true, ...(databaseSslCa ? { ca: databaseSslCa } : {}) })
+        : undefined,
     }),
   });
 }

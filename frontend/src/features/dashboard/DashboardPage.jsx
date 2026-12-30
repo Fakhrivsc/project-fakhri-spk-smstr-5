@@ -6,7 +6,6 @@ import {
   TrendingUp,
   Plus,
   ArrowRight,
-  RotateCcw,
   CheckCircle2,
   Calendar,
   Award
@@ -16,19 +15,10 @@ import { Card, CardHeader, CardBody, CardFooter, StatCard } from '../../componen
 import { Badge } from '../../components/ui/Input';
 import Table from '../../components/tables/Table';
 import { storageAdapter } from '../../services/storageAdapter';
-import { useToast } from '../../components/feedback/ToastContext';
 
 export default function DashboardPage({ onNavigate }) {
-  const { showToast } = useToast();
-  const [stats, setStats] = useState(storageAdapter.getDashboardStats());
-  const [history, setHistory] = useState(storageAdapter.getHistory());
-
-  const handleResetDemo = () => {
-    storageAdapter.resetAllDemoData();
-    setStats(storageAdapter.getDashboardStats());
-    setHistory(storageAdapter.getHistory());
-    showToast('Seluruh data DEMO berhasil dikembalikan ke pengaturan awal!', 'success');
-  };
+  const [stats] = useState(storageAdapter.getDashboardStats());
+  const [history] = useState(storageAdapter.getHistory());
 
   const recentColumns = [
     { key: 'date', header: 'Waktu Analisis', width: '180px' },
@@ -54,12 +44,6 @@ export default function DashboardPage({ onNavigate }) {
         </span>
       ),
     },
-    {
-      key: 'status',
-      header: 'Status Data',
-      align: 'right',
-      render: () => <span className="badge-demo">DEMO</span>,
-    },
   ];
 
   return (
@@ -80,7 +64,7 @@ export default function DashboardPage({ onNavigate }) {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">PANEL ADMINISTRATOR</span>
+            <Badge variant="primary">PANEL ADMINISTRATOR</Badge>
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
               Metode Simple Additive Weighting (SAW)
             </span>
@@ -92,16 +76,6 @@ export default function DashboardPage({ onNavigate }) {
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          <Button
-            variant="secondary"
-            size="sm"
-            iconLeft={RotateCcw}
-            onClick={handleResetDemo}
-            disabled={storageAdapter.isRemote()}
-            title="Kembalikan dataset potongan & masakan ke data awal DEMO"
-          >
-            Reset Data DEMO
-          </Button>
           <Button
             variant="primary"
             size="sm"
@@ -200,7 +174,6 @@ export default function DashboardPage({ onNavigate }) {
         <CardHeader
           title="Rekomendasi & Perhitungan Terbaru"
           subtitle="Riwayat kalkulasi metode SAW dengan snapshot parameter"
-          action={<span className="badge-demo">RIWAYAT DEMO</span>}
         />
         <CardBody style={{ padding: 0 }}>
           <Table columns={recentColumns} data={history} emptyMessage="Belum ada riwayat perhitungan SAW." />

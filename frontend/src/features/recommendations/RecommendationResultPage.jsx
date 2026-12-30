@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Award,
   UtensilsCrossed,
@@ -23,8 +23,9 @@ import { Card, CardHeader, CardBody, CardFooter } from '../../components/ui/Card
 import { Badge } from '../../components/ui/Input';
 import Table from '../../components/tables/Table';
 import Modal from '../../components/feedback/Modal';
+import EmptyState from '../../components/feedback/EmptyState';
 import { storageAdapter } from '../../services/storageAdapter';
-import { calculateSAW, formatLocalDecimal } from '../../utils/sawEngine';
+import { formatLocalDecimal } from '../../utils/sawEngine';
 import { useToast } from '../../components/feedback/ToastContext';
 
 export default function RecommendationResultPage({ onNavigate }) {
@@ -43,7 +44,7 @@ export default function RecommendationResultPage({ onNavigate }) {
         if (parsed?.id) return parsed.id;
       }
     } catch (e) {}
-    return recipes[0]?.id || 'recipe-1';
+    return recipes[0]?.id || '';
   });
 
   const [isMathModalOpen, setIsMathModalOpen] = useState(false);
@@ -52,16 +53,12 @@ export default function RecommendationResultPage({ onNavigate }) {
   const currentRecipe = recipes.find((r) => r.id === selectedRecipeId) || recipes[0];
 
   // Hitung SAW secara dinamis
-  const localSawResult = useMemo(() => {
-    return calculateSAW(cuts, criteria, matrix);
-  }, [cuts, criteria, matrix]);
-
   useEffect(() => {
     if (!storageAdapter.isRemote() || !selectedRecipeId) return;
     setRemoteResult(null); setCalculationError('');
     storageAdapter.calculateRecommendation(selectedRecipeId).then(setRemoteResult).catch((error) => setCalculationError(error.message));
   }, [selectedRecipeId]);
-  const sawResult = storageAdapter.isRemote() ? remoteResult || { success: false, rankings: [], errors: calculationError ? [calculationError] : [] } : localSawResult;
+  const sawResult = remoteResult || { success: false, rankings: [], errors: calculationError ? [calculationError] : ['Belum ada masakan untuk dianalisis.'] };
 
   const handleSelectRecipeChange = (recipeId) => {
     setSelectedRecipeId(recipeId);
@@ -116,6 +113,12 @@ export default function RecommendationResultPage({ onNavigate }) {
   };
 
   const topCut = sawResult.success && sawResult.rankings.length > 0 ? sawResult.rankings[0] : null;
+
+  if (!currentRecipe) {
+    return <div className="container" style={{ padding: '48px 16px' }}>
+      <EmptyState title="Data masakan belum tersedia" description="Admin perlu menambahkan masakan dan melengkapi kriteria serta matriks penilaian sebelum rekomendasi dapat dihitung." actionLabel="Kembali ke katalog" onAction={() => onNavigate('#/recipes')} />
+    </div>;
+  }
 
   return (
     <div className="container" style={{ paddingTop: '36px', paddingBottom: '60px' }}>
@@ -239,18 +242,6 @@ export default function RecommendationResultPage({ onNavigate }) {
               >
                 Sesuaikan Bobot & Kriteria
               </Button>
-              {!storageAdapter.isRemote() && <Button
-                variant="secondary"
-                size="sm"
-                iconLeft={RotateCcw}
-                onClick={() => {
-                  storageAdapter.resetAllDemoData();
-                  showToast('Dataset DEMO berhasil di-reset ke nilai acuan default!', 'success');
-                  window.location.reload();
-                }}
-              >
-                Reset ke Dataset DEMO Default
-              </Button>}
             </div>
           </CardBody>
         </Card>
@@ -310,7 +301,7 @@ export default function RecommendationResultPage({ onNavigate }) {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                   <Badge variant="primary">{topCut.alternative.code}</Badge>
-                  <span className="badge-demo">METODE SAW</span>
+                  <span className="badge-tag">METODE SAW</span>
                 </div>
                 <h1 style={{ fontSize: 'var(--font-size-2xl)', fontWeight: 700, color: 'var(--color-charcoal)' }}>
                   {topCut.alternative.name}
@@ -323,7 +314,7 @@ export default function RecommendationResultPage({ onNavigate }) {
 
             <div className="winner-hero-score" style={{ textAlign: 'right' }}>
               <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Nilai Preferensi Akhir (V₁)
+                Nilai Preferensi Akhir (V<sub>1</sub>)
               </span>
               <div
                 className="winner-hero-score-value"
@@ -338,9 +329,7 @@ export default function RecommendationResultPage({ onNavigate }) {
               >
                 {topCut.displayScore}
               </div>
-              <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-success)', fontWeight: 500 }}>
-                ✓ Skor Tertinggi dari {cuts.length} Alternatif
-              </span>
+              <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-success)', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><CheckCircle2 size={14} /> Skor Tertinggi dari {cuts.length} Alternatif</span>
             </div>
           </div>
 
@@ -430,7 +419,7 @@ export default function RecommendationResultPage({ onNavigate }) {
           <CardHeader
             title="Tabel Peringkat Lengkap Alternatif Daging Sapi"
             subtitle="Diurutkan berdasarkan nilai preferensi tertinggi dengan presisi internal penuh"
-            action={<span className="badge-demo">METODE SAW</span>}
+            action={<span className="badge-tag">METODE SAW</span>}
           />
           <CardBody style={{ padding: 0 }}>
             <div className="table-container">
@@ -519,10 +508,10 @@ export default function RecommendationResultPage({ onNavigate }) {
 
           <div style={{ backgroundColor: 'var(--color-page-gray)', padding: '14px', borderRadius: 'var(--radius-sm)', fontSize: 'var(--font-size-xs)', lineHeight: 1.6 }}>
             <strong>1. Normalisasi Matriks Keputusan:</strong><br />
-            • Kriteria <em>Benefit</em>: $r_{'{ij}'} = x_{'{ij}'} / \max(x_j)$<br />
-            • Kriteria <em>Cost</em>: $r_{'{ij}'} = \min(x_j) / x_{'{ij}'}$<br />
+            â€¢ Kriteria <em>Benefit</em>: $r_{'{ij}'} = x_{'{ij}'} / \max(x_j)$<br />
+            â€¢ Kriteria <em>Cost</em>: $r_{'{ij}'} = \min(x_j) / x_{'{ij}'}$<br />
             <strong>2. Nilai Preferensi ($V_i$):</strong><br />
-            • $V_i = \sum (w_j \times r_{'{ij}'})$, di mana total bobot $\sum w_j = 1,00$.
+            â€¢ $V_i = \sum (w_j \times r_{'{ij}'})$, di mana total bobot $\sum w_j = 1,00$.
           </div>
 
           <div>

@@ -85,11 +85,6 @@ export async function createCriterion(data) {
       [id, data.code, data.name, data.attribute, (newUnits / 10000).toFixed(4), data.scale, data.description],
     );
     await writeWeightRows(connection, normalizedExisting);
-    const [cuts] = await connection.execute('SELECT id FROM beef_cuts WHERE is_active = TRUE');
-    for (const cut of cuts) await connection.execute(
-      'INSERT INTO decision_matrices (id, beef_cut_id, criterion_id, score) VALUES (?, ?, ?, 3.00)',
-      [randomUUID(), cut.id, id],
-    );
   });
   return getCriterionById(id);
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   History,
   Search,
@@ -89,7 +89,6 @@ export default function HistoryPage({ isAdminMode = false, onNavigate }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <strong>{row.recipeName}</strong>
-            {!storageAdapter.isRemote() && <span className="badge-demo">DEMO</span>}
           </div>
           {row.cookingMethod && (
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
@@ -156,7 +155,7 @@ export default function HistoryPage({ isAdminMode = false, onNavigate }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">ARSIP PERHITUNGAN (PRD 4.7)</span>
+            <span className="badge-tag">ARSIP PERHITUNGAN (PRD 4.7)</span>
             <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
               Snapshot Parameter Terisolasi
             </span>

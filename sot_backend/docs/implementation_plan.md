@@ -58,7 +58,7 @@ Rencana ini merinci fase backend. Persetujuan satu fase tidak otomatis mengizink
 ## Fase 9 — Integrasi frontend dan verifikasi
 
 - Integrasikan melalui `frontend/src/services/storageAdapter.js`, pertahankan kontrak data komponen.
-- Mode integrasi diaktifkan hanya jika `VITE_API_BASE_URL` disetel. Saat tidak disetel aplikasi tetap memakai DEMO LocalStorage.
+- `VITE_API_BASE_URL` wajib disetel; tidak tersedia mode LocalStorage atau fallback data lokal.
 - Saat API dikonfigurasi, API menjadi sumber data otoritatif. Kegagalan koneksi ditampilkan pada layar startup; aplikasi tidak diam-diam berpindah ke LocalStorage dan tidak mengantrekan perubahan offline. Setelah koneksi pulih, muat ulang untuk mengambil kondisi server terbaru; tidak ada penggabungan konflik lokal.
 - Verifikasi akses, validasi, SAW dengan acuan, riwayat, laporan, responsivitas, dan build sesuai lingkup.
 

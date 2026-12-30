@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 ## Kontrak Kerja Agen AI
 
 Proyek: Sistem Pendukung Keputusan Pemilihan Bagian Daging Sapi yang Tepat untuk Pengolahan Masakan Menggunakan Metode SAW.
@@ -8,10 +8,10 @@ Agen wajib mengikuti SOT yang disetujui dan tidak memperluas ruang lingkup secar
 
 ## 2. Hierarki Sumber Kebenaran
 1. Instruksi eksplisit terbaru dari pemilik proyek, sepanjang tidak bertentangan dengan keputusan yang masih berlaku.
-2. `PRD.md` — kebutuhan, batasan, aturan bisnis.
-3. `UI-GUIDELINE.md` — visual dan interaksi.
-4. `IMPLEMENTATION_PLAN.md` — tahapan dan pengujian.
-5. `AGENTS.md` — cara kerja agen.
+2. `PRD.md` â€” kebutuhan, batasan, aturan bisnis.
+3. `UI-GUIDELINE.md` â€” visual dan interaksi.
+4. `IMPLEMENTATION_PLAN.md` â€” tahapan dan pengujian.
+5. `AGENTS.md` â€” cara kerja agen.
 Jika konflik/ambigu, hentikan bagian terdampak dan minta klarifikasi. Jangan mengubah SOT diam-diam.
 
 ## 3. Teknologi
@@ -31,7 +31,7 @@ Periksa struktur/file relevan; baca hanya bagian SOT yang dibutuhkan; identifika
 - Hindari perubahan yang tidak diperlukan.
 
 ## 6. Desain dan UI
-Ikuti `UI-GUIDELINE.md`; gunakan hitam, putih, merah lembut; sediakan state loading/empty/error/success/disabled yang relevan; jangan menyajikan data fiktif sebagai data aktual; data awal diberi label DEMO.
+Ikuti `UI-GUIDELINE.md`; gunakan hitam, putih, merah lembut; sediakan state loading/empty/error/success/disabled yang relevan; jangan menyajikan data fiktif sebagai data aktual; database dimulai kosong sampai data proyek diberikan dan ditinjau.
 
 ## 7. Aturan SAW
 Pisahkan mesin SAW dari UI; terapkan normalisasi benefit/cost sesuai PRD; validasi matriks/bobot/nilai; total bobot sesuai ketentuan; presisi internal penuh dan pembulatan hanya untuk tampilan; pertahankan hasil acuan independen; jangan mengubah acuan untuk menutupi kesalahan; alasan rekomendasi harus dapat ditelusuri ke data/kriteria.
@@ -49,7 +49,7 @@ Jalankan build/pemeriksaan relevan; uji SAW dengan dataset dan hasil acuan; uji 
 Laporkan status, file dibuat/diubah, ringkasan perubahan, pengujian dan hasil sebenarnya, kendala/keputusan yang diperlukan, serta konfirmasi bahwa agen berhenti menunggu persetujuan.
 
 ## 12. Larangan
-Tidak mengubah ruang lingkup tanpa persetujuan; melompati persetujuan; mengganti teknologi utama sepihak; menyajikan DEMO sebagai data penelitian aktual; mengklaim fitur selesai tanpa verifikasi; membuat ZIP final atau deployment tanpa instruksi dan persetujuan.
+Tidak mengubah ruang lingkup tanpa persetujuan; melompati persetujuan; mengganti teknologi utama sepihak; mengarang data penelitian; mengklaim fitur selesai tanpa verifikasi; membuat ZIP final atau deployment tanpa instruksi dan persetujuan.
 
 ## 13. Kondisi Selesai
 Tugas selesai jika kriteria penerimaan terpenuhi, pengujian dilaporkan jujur, tidak ada perubahan di luar ruang lingkup, dan laporan akhir disampaikan.

@@ -23,36 +23,26 @@ export const BEEF_CUT_IMAGES = {
   'cut-5': 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80', // Paha Belakang (Round)
 };
 
-export const SAW_CRITERIA_INFO = [
-  {
-    code: 'C1',
-    name: 'Tingkat Keempukan',
-    attribute: 'Benefit',
-    tag: 'Kelembutan Serat',
-    desc: 'Semakin empuk serat daging, semakin tinggi nilai preferensi untuk olahan masak cepat seperti steak atau sate.',
-  },
-  {
-    code: 'C2',
-    name: 'Kandungan Lemak',
-    attribute: 'Cost',
-    tag: 'Proporsi Marbling',
-    desc: 'Tingkat lemak berlebih dinilai sebagai Cost pada masakan rendang agar hasil masakan tidak hancur dan tidak berminyak jenuh.',
-  },
-  {
-    code: 'C3',
-    name: 'Ketahanan Rebusan',
-    attribute: 'Benefit',
-    tag: 'Kepadatan Jaringan',
-    desc: 'Kemampuan jaringan otot mempertahankan tekstur agar tidak hancur saat dimasak berjam-jam dalam kuah atau santan kental.',
-  },
-  {
-    code: 'C4',
-    name: 'Daya Serap Bumbu',
-    attribute: 'Benefit',
-    tag: 'Kekayaan Rempah',
-    desc: 'Tingkat penetrasi bumbu dan kuah marinasi rempah ke dalam inti pori serat daging secara mendalam.',
-  },
-];
+export function getRecipeImage(recipe) {
+  if (!recipe) return RECIPE_IMAGES['recipe-1'];
+  if (RECIPE_IMAGES[recipe.id]) return RECIPE_IMAGES[recipe.id];
+  const name = (recipe.name || '').toLowerCase();
+  if (name.includes('rendang')) return RECIPE_IMAGES['recipe-1'];
+  if (name.includes('steak')) return RECIPE_IMAGES['recipe-2'];
+  if (name.includes('sate')) return RECIPE_IMAGES['recipe-3'];
+  if (name.includes('sop') || name.includes('soto') || name.includes('rawon')) return RECIPE_IMAGES['recipe-4'];
+  if (name.includes('semur')) return RECIPE_IMAGES['recipe-5'];
+  if (name.includes('tumis') || name.includes('stir')) return RECIPE_IMAGES['recipe-6'];
+  return RECIPE_IMAGES['recipe-1'];
+}
+
+export function getBeefCutImage(cut) {
+  if (!cut) return BEEF_CUT_IMAGES['cut-1'];
+  if (BEEF_CUT_IMAGES[cut.id]) return BEEF_CUT_IMAGES[cut.id];
+  const codeMap = { A1: 'cut-1', A2: 'cut-2', A3: 'cut-3', A4: 'cut-4', A5: 'cut-5' };
+  const key = codeMap[(cut.code || '').toUpperCase()];
+  return key ? BEEF_CUT_IMAGES[key] : BEEF_CUT_IMAGES['cut-1'];
+}
 
 export const SYSTEM_WORKFLOW_STEPS = [
   {
@@ -64,7 +54,7 @@ export const SYSTEM_WORKFLOW_STEPS = [
   {
     step: '02',
     title: 'Penetapan Kriteria & Bobot',
-    desc: 'Sistem memuat bobot ilmiah yang relevan untuk masakan terpilih, membedakan kriteria Benefit dan Cost secara objektif.',
+    desc: 'Sistem mengambil kriteria, atribut, dan bobot yang telah dimasukkan melalui panel admin.',
     icon: 'Sliders',
   },
   {
@@ -76,7 +66,7 @@ export const SYSTEM_WORKFLOW_STEPS = [
   {
     step: '04',
     title: 'Hasil Peringkat & Justifikasi',
-    desc: 'Sistem menampilkan potongan terbaik peringkat 1 dengan skor preferensi (Vi) lengkap dengan alasan ilmiah berbasis data.',
+    desc: 'Sistem menampilkan peringkat, skor preferensi (Vi), dan alasan yang dapat ditelusuri ke kriteria.',
     icon: 'Award',
   },
 ];
@@ -89,12 +79,12 @@ export const SYSTEM_ADVANTAGES = [
   },
   {
     title: 'Implementasi Murni Metode SAW',
-    desc: 'Menggunakan algoritma Simple Additive Weighting yang telah tervalidasi 100% cocok dengan perhitungan acuan independen.',
+    desc: 'Menggunakan algoritma Simple Additive Weighting dengan validasi input dan test otomatis di backend.',
     icon: 'Sparkles',
   },
   {
     title: 'Pemeringkatan Lengkap & Transparan',
-    desc: 'Menampilkan ranking seluruh 5 alternatif potongan daging dari peringkat pertama hingga terakhir dengan perbandingan grafik.',
+    desc: 'Menampilkan peringkat alternatif yang tersedia pada data backend.',
     icon: 'BarChart3',
   },
   {

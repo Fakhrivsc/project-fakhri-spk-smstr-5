@@ -8,9 +8,10 @@ export function createPool(databaseConfig) {
     ...databaseConfig,
     waitForConnections: true,
     connectionLimit: databaseConfig.connectionLimit,
+    ssl: databaseConfig.ssl,
     queueLimit: 0,
     charset: 'utf8mb4',
-    timezone: 'Z',
+    timezone: 'local',
     decimalNumbers: false,
   });
   return pool;

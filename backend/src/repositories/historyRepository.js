@@ -30,7 +30,7 @@ export async function insertHistory(connection, { id, calculation, snapshot }) {
   await connection.execute(
     `INSERT INTO recommendation_histories
        (id, user_id, recipe_id, recipe_name, cooking_method, top_cut_code, top_cut_name, saw_score, snapshot_data)
-     VALUES (?, NULL, ?, ?, ?, ?, ?, ?, CAST(? AS JSON))`,
+     VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       calculation.recipe.id,

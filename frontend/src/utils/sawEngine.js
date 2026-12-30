@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sawEngine.js
  * Mesin Perhitungan Simple Additive Weighting (SAW) murni.
  * Terpisah total dari UI, presisi floating-point penuh,
@@ -45,8 +45,10 @@ export function validateSawInput(alternatives, criteria, matrix) {
   const totalWeight = criteria.reduce((sum, c) => sum + (parseFloat(c.weight) || 0), 0);
   const isWeightValid = Math.abs(totalWeight - 1.0) < 0.0001 || Math.abs(totalWeight - 100) < 0.01;
   if (!isWeightValid) {
+    const usesPercentageValues = criteria.some((criterion) => Number(criterion.weight) > 1);
+    const displayedTotal = usesPercentageValues ? totalWeight : totalWeight * 100;
     errors.push(
-      `Total bobot kriteria harus tepat 1,00 (100%). Akumulasi saat ini: ${totalWeight > 1 ? totalWeight : (totalWeight * 100).toFixed(1)}%.`
+      `Total bobot kriteria harus tepat 1,00 (100%). Akumulasi saat ini: ${displayedTotal.toFixed(1)}%.`
     );
   }
 
@@ -164,7 +166,7 @@ export function calculateSAW(alternatives, criteria, matrix) {
     });
   });
 
-  // 3. Menghitung Nilai Preferensi (V_i = Σ w_j * r_ij)
+  // 3. Menghitung Nilai Preferensi (V_i = Î£ w_j * r_ij)
   const results = alternatives.map((alt) => {
     let preferenceScore = 0;
     const criterionContributions = [];
@@ -249,19 +251,3 @@ export function calculateSAW(alternatives, criteria, matrix) {
     rankings,
   };
 }
-
-/**
- * Dataset Verifikasi Acuan Matematis Independen (Golden Benchmark Test)
- * Digunakan untuk pengujian otomatis agar hasil kalkulasi dapat diverifikasi kebenarannya.
- */
-export const INDEPENDENT_BENCHMARK = {
-  description: 'Dataset Acuan Manual Independen SPK Daging Sapi SAW',
-  weights: { 'crit-1': 0.30, 'crit-2': 0.20, 'crit-3': 0.25, 'crit-4': 0.25 },
-  expectedRankings: [
-    { code: 'A5', expectedRank: 1, expectedScoreApprox: 0.7800 },
-    { code: 'A1', expectedRank: 2, expectedScoreApprox: 0.7000 },
-    { code: 'A4', expectedRank: 3, expectedScoreApprox: 0.6700 },
-    { code: 'A2', expectedRank: 4, expectedScoreApprox: 0.6567 },
-    { code: 'A3', expectedRank: 5, expectedScoreApprox: 0.6100 },
-  ],
-};

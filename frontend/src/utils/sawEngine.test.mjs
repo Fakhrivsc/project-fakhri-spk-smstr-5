@@ -1,4 +1,4 @@
-import { calculateSAW, validateSawInput, INDEPENDENT_BENCHMARK } from './sawEngine.js';
+import { calculateSAW } from './sawEngine.js';
 
 console.log('=================================================================');
 console.log(' PENGUJIAN ACUAN INDEPENDEN MESIN SAW (FASE E)');
@@ -27,6 +27,13 @@ const testMatrix = {
   'cut-4': { 'crit-1': 2, 'crit-2': 2, 'crit-3': 5, 'crit-4': 4 },
   'cut-5': { 'crit-1': 3, 'crit-2': 1, 'crit-3': 5, 'crit-4': 3 },
 };
+const expectedRankings = [
+  { code: 'A5', expectedRank: 1, expectedScoreApprox: 0.7800 },
+  { code: 'A1', expectedRank: 2, expectedScoreApprox: 0.7000 },
+  { code: 'A4', expectedRank: 3, expectedScoreApprox: 0.6700 },
+  { code: 'A2', expectedRank: 4, expectedScoreApprox: 0.6567 },
+  { code: 'A3', expectedRank: 5, expectedScoreApprox: 0.6100 },
+];
 
 // TEST CASE 1: VERIFIKASI BENCHMARK ACUAN
 console.log('\n[UJI 1] Verifikasi Terhadap Hasil Perhitungan Manual Independen:');
@@ -38,7 +45,7 @@ if (!result.success) {
 }
 
 let allBenchmarkPassed = true;
-INDEPENDENT_BENCHMARK.expectedRankings.forEach((exp) => {
+expectedRankings.forEach((exp) => {
   const actual = result.rankings.find((r) => r.alternative.code === exp.code);
   const diff = Math.abs(actual.preferenceScore - exp.expectedScoreApprox);
   const isMatch = actual.rank === exp.expectedRank && diff < 0.001;

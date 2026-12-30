@@ -65,7 +65,6 @@ export default function PublicLayout({ currentPath, onNavigate, children }) {
               </div>
               <span>BeefChoice</span>
             </a>
-            {!storageAdapter.isRemote() && <span className="badge-demo desktop-only">DEMO</span>}
           </div>
 
           <nav aria-label="Navigasi utama">
@@ -138,7 +137,6 @@ export default function PublicLayout({ currentPath, onNavigate, children }) {
                   <ChefHat size={16} />
                 </div>
                 <h4>BeefChoice</h4>
-                {!storageAdapter.isRemote() && <span className="badge-demo" style={{ transform: 'scale(0.85)' }}>DEMO</span>}
               </div>
               <p>
                 Sistem Pendukung Keputusan Pemilihan Bagian Daging Sapi yang Tepat untuk Pengolahan Masakan
@@ -158,7 +156,7 @@ export default function PublicLayout({ currentPath, onNavigate, children }) {
           </div>
           <div className="footer-bottom">
             <span>&copy; {new Date().getFullYear()} BeefChoice — SPK Daging Sapi SAW.</span>
-            <span>Rekomendasi adalah hasil model penilaian matematis SAW ({storageAdapter.isRemote() ? 'data dari backend' : 'Label Data: DEMO'}).</span>
+            <span>Rekomendasi dihitung menggunakan metode Simple Additive Weighting (SAW) berdasarkan data yang dikelola melalui backend.</span>
           </div>
         </div>
       </footer>

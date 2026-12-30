@@ -14,7 +14,7 @@ Ikuti `../AGENTS.md` (instruksi proyek root), `docs/prd.md`, `docs/implementatio
 - Validasi matriks, Benefit/Cost, bobot total 1.00, kasus nol/seragam, seri, dan snapshot historis sesuai PRD.
 - Hash password dengan bcrypt; rahasia hanya pada environment server; otorisasi admin harus diperiksa server-side.
 - Jangan menjalankan migrasi destruktif, menghapus database, membuat ZIP final, atau deploy tanpa instruksi eksplisit.
-- Pisahkan data DEMO dari data aktual.
+- Jangan menyediakan seed/akun default atau fallback data lokal. Data harus diberikan/ditetapkan pemilik proyek dan ditinjau.
 
 ## Sebelum mengubah
 

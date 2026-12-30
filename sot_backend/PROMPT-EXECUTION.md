@@ -21,7 +21,7 @@ Kerjakan fase tersebut saja. Jangan lanjut otomatis ke fase lain.
 - Pisahkan mesin SAW dari Express, SQL, dan UI; validasi sesuai PRD; simpan snapshot agar riwayat dapat direproduksi.
 - Lindungi operasi admin di server, hash password, dan jangan mengekspos secret.
 - Jangan jalankan migrasi destruktif atau menghapus database tanpa persetujuan eksplisit.
-- Jangan menyajikan data DEMO sebagai data aktual, membuat ZIP final, atau deploy tanpa instruksi.
+- Jangan membuat data katalog/hasil fiktif atau mengklaim data uji sebagai data penelitian. Jangan membuat ZIP final atau deploy tanpa instruksi.
 
 ## Cara kerja dan laporan
 

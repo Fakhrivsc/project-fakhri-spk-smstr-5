@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateSAW } from '../src/domain/sawEngine.js';
-import { INDEPENDENT_BENCHMARK as benchmark } from '../src/domain/sawBenchmark.js';
+import { INDEPENDENT_BENCHMARK as benchmark } from '../test-fixtures/sawBenchmark.js';
 
 test('matches the independent manual benchmark ranking and scores', () => {
   const result = calculateSAW(benchmark.alternatives, benchmark.criteria, benchmark.matrix);

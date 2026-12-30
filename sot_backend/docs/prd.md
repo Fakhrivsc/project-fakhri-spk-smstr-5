@@ -36,7 +36,7 @@ Menyediakan REST API dan penyimpanan persisten untuk aplikasi pemilihan potongan
 - Gunakan presisi internal penuh; pembulatan hanya pada serialisasi/tampilan. Aturan seri konsisten dan terdokumentasi.
 - Mesin backend memperlakukan selisih skor sampai `1e-9` sebagai seri; seri dipecahkan dengan kontribusi terbobot tertinggi, lalu kode alternatif menaik.
 - Snapshot menyimpan versi/cap waktu, nama masakan, alternatif, kriteria, atribut, bobot, nilai matriks relevan, skor normalisasi/terbobot, preferensi, ranking, dan aturan seri agar riwayat tidak berubah ketika master data berubah.
-- Data awal demonstrasi harus diberi label DEMO dan tidak boleh dinyatakan sebagai data penelitian aktual.
+- Aplikasi tidak memasukkan data awal buatan atau akun default. Data yang dipakai harus diberikan/ditetapkan pemilik proyek dan ditinjau.
 
 ## 5. Kebutuhan nonfungsional
 
@@ -45,7 +45,7 @@ Menyediakan REST API dan penyimpanan persisten untuk aplikasi pemilihan potongan
 - Gunakan parameterized queries/prepared statements; jangan gabungkan input pengguna ke SQL.
 - Gunakan transaksi untuk perubahan multi-row seperti pembaruan semua bobot, matriks batch, dan penyimpanan hasil beserta snapshot.
 - Secret hanya dari environment server; sediakan contoh nama variabel tanpa nilai rahasia.
-- Pertahankan kontrak adapter `frontend/src/services/storageAdapter.js` saat integrasi frontend. API aktif bila `VITE_API_BASE_URL` dikonfigurasi; tanpa konfigurasi aplikasi berjalan pada data DEMO lokal. Dalam mode API, gangguan koneksi harus terlihat dan tidak boleh memicu fallback/penulisan lokal otomatis.
+- Frontend memakai `frontend/src/services/storageAdapter.js` untuk API sebagai satu-satunya sumber data. `VITE_API_BASE_URL` wajib; tanpa konfigurasi atau saat koneksi gagal, tampilkan error tanpa fallback/penulisan lokal.
 
 ## 6. Kriteria penerimaan
 

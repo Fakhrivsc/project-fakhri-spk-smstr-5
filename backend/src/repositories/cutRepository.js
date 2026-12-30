@@ -1,5 +1,4 @@
-import { execute, withTransaction } from '../db/pool.js';
-import { randomUUID } from 'node:crypto';
+import { execute } from '../db/pool.js';
 
 const selectColumns = `
   SELECT id, code, name, texture, fat_level AS fatLevel,
@@ -36,20 +35,11 @@ export async function getBeefCutById(id) {
 }
 
 export async function createBeefCut({ id, code, name, texture, fatLevel, characteristics, bestUses, isActive = true }) {
-  await withTransaction(async (connection) => {
-    await connection.execute(
-      `INSERT INTO beef_cuts (id, code, name, texture, fat_level, characteristics, best_uses, is_active)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [id, code, name, texture, fatLevel, characteristics, bestUses, isActive ? 1 : 0],
-    );
-    if (isActive) {
-      const [criteria] = await connection.execute('SELECT id FROM criteria WHERE is_active = TRUE');
-      for (const criterion of criteria) await connection.execute(
-        'INSERT INTO decision_matrices (id, beef_cut_id, criterion_id, score) VALUES (?, ?, ?, 3.00)',
-        [randomUUID(), id, criterion.id],
-      );
-    }
-  });
+  await execute(
+    `INSERT INTO beef_cuts (id, code, name, texture, fat_level, characteristics, best_uses, is_active)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, code, name, texture, fatLevel, characteristics, bestUses, isActive ? 1 : 0],
+  );
   return getBeefCutById(id);
 }
 

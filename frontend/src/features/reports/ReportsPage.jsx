@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+﻿import React, { useState, useMemo, useEffect } from 'react';
 import {
   FileText,
   Printer,
@@ -17,7 +17,7 @@ import Button from '../../components/ui/Button';
 import { Card, CardHeader, CardBody } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Input';
 import { storageAdapter } from '../../services/storageAdapter';
-import { calculateSAW, formatLocalDecimal } from '../../utils/sawEngine';
+import { formatLocalDecimal } from '../../utils/sawEngine';
 import { useToast } from '../../components/feedback/ToastContext';
 
 export default function ReportsPage() {
@@ -30,7 +30,7 @@ export default function ReportsPage() {
 
   // Mode: 'CURRENT' (kalkulasi aktif saat ini) atau ID Riwayat ('hist-1', dll.)
   const [selectedSource, setSelectedSource] = useState('CURRENT');
-  const [selectedRecipeId, setSelectedRecipeId] = useState(recipes[0]?.id || 'recipe-1');
+  const [selectedRecipeId, setSelectedRecipeId] = useState(recipes[0]?.id || '');
   const [apiCalculation, setApiCalculation] = useState(null);
   const [selectedSnapshot, setSelectedSnapshot] = useState(null);
   useEffect(() => {
@@ -43,13 +43,10 @@ export default function ReportsPage() {
     storageAdapter.getHistoryItemAsync(selectedSource).then(setSelectedSnapshot).catch((error) => showToast(error.message, 'error'));
   }, [selectedSource]);
 
-  const currentRecipe = recipes.find((r) => r.id === selectedRecipeId) || recipes[0];
+  const currentRecipe = recipes.find((r) => r.id === selectedRecipeId) || recipes[0] || { name: '-', cookingMethod: '-', recommendedCutHint: '-' };
 
   // Hitung hasil jika mode CURRENT
-  const localSawResult = useMemo(() => {
-    return calculateSAW(cuts, criteria, matrix);
-  }, [cuts, criteria, matrix]);
-  const currentSawResult = storageAdapter.isRemote() ? apiCalculation || { success: false, rankings: [], normalizedMatrix: {} } : localSawResult;
+  const currentSawResult = apiCalculation || { success: false, rankings: [], normalizedMatrix: {} };
 
   // Siapkan data laporan yang konsisten
   const reportData = useMemo(() => {
@@ -158,10 +155,7 @@ ${reportData.rankings.map((r) => `#${r.rank} ${r.code} ${r.name} - Nilai V: ${r.
       <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span className="badge-demo">LAPORAN RESMI (PRD 4.8)</span>
-            <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-              Fase G Terverifikasi
-            </span>
+            <span className="badge-tag">LAPORAN SAW</span>
           </div>
           <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Laporan Keputusan Pemilihan Daging SAW</h2>
           <p style={{ fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
@@ -254,7 +248,6 @@ ${reportData.rankings.map((r) => `#${r.rank} ${r.code} ${r.name} - Nilai V: ${r.
               <ChefHat size={22} />
             </div>
             <span style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '0.05em' }}>BEEFCHOICE DECISION SUPPORT SYSTEM</span>
-            {!storageAdapter.isRemote() && <span className="badge-demo">DEMO</span>}
           </div>
           <h1 style={{ fontSize: '22px', fontWeight: 700, margin: '6px 0 2px 0', textTransform: 'uppercase' }}>
             LAPORAN KEPUTUSAN PEMILIHAN BAGIAN DAGING SAPI
@@ -446,14 +439,14 @@ ${reportData.rankings.map((r) => `#${r.rank} ${r.code} ${r.name} - Nilai V: ${r.
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginTop: '32px', paddingTop: '20px', borderTop: '1px solid var(--color-border)', pageBreakInside: 'avoid' }}>
           <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', maxWidth: '360px' }}>
             <strong>Catatan Validitas:</strong><br />
-            Laporan ini dibuat otomatis oleh Sistem Pendukung Keputusan BeefChoice. Nilai preferensi dihitung murni secara matematis menggunakan algoritma Simple Additive Weighting ({storageAdapter.isRemote() ? 'data backend' : 'Label Data: DEMO'}).
+            Laporan ini dibuat otomatis oleh Sistem Pendukung Keputusan BeefChoice. Nilai preferensi dihitung menggunakan algoritma Simple Additive Weighting berdasarkan data yang tersimpan di backend.
           </div>
           <div style={{ textAlign: 'center', minWidth: '220px', fontSize: '13px' }}>
             <span>Disahkan pada, {reportData.date.split(',')[0]}</span><br />
             <span>Administrator SPK BeefChoice</span>
             <div style={{ height: '70px' }}></div>
             <strong>( Administrator Sistem )</strong><br />
-            <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>ID: {storageAdapter.isRemote() ? 'ADMIN-SAW' : 'ADMIN-SAW-DEMO'}</span>
+            <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>ID: ADMIN-SAW</span>
           </div>
         </div>
       </div>

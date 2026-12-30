@@ -3,7 +3,7 @@
 - Versi: 1.0
 - Status: Disetujui
 - Front-end: React + Vite
-- Backend/database: belum ditentukan; putuskan setelah inspeksi repository.
+- Backend/database: Express.js + MySQL melalui `mysql2`, tanpa ORM.
 
 ## 1. Tujuan dan Prinsip
 Bangun aplikasi sesuai PRD/UI-GUIDELINE dengan perhitungan SAW yang dapat diverifikasi, antarmuka manajemen data, rekomendasi, riwayat, dan laporan. Kerjakan satu fase per satu waktu; SOT adalah sumber kebenaran; perubahan ruang lingkup perlu persetujuan; verifikasi hasil tiap fase; gunakan tugas kecil untuk hemat token.
@@ -40,14 +40,14 @@ Periksa struktur, package/lockfile, Vite, routing, styling, backend, database, e
 ### B — Design system dan layout
 Implementasikan token warna, tipografi, tombol, form, kartu, tabel, feedback, navigasi publik, dan layout admin sesuai UI-GUIDELINE.
 
-### C — Halaman inti dan data DEMO
-Implementasikan landing page, pemilihan masakan, login admin, dashboard, manajemen daging dan masakan. Data demonstrasi wajib diberi label DEMO dan dipisahkan dari data produksi. Sediakan loading/empty/success/error state.
+### C — Halaman inti dan data backend
+Implementasikan landing page, pemilihan masakan, login admin, dashboard, manajemen daging dan masakan. Database dimulai tanpa data default; sediakan loading/empty/success/error state yang jujur mengikuti data API.
 
 ### D — Kriteria dan bobot
 Implementasikan kriteria, bobot, benefit/cost, nilai alternatif, dan validasi total 100% atau 1,00.
 
 ### E — Mesin SAW dan pengujian acuan
-Pisahkan fungsi SAW dari UI. Siapkan dataset DEMO terdokumentasi dan hasil acuan independen. Uji benefit/cost, pembobotan, preferensi, peringkat, nilai kosong, pembagian nol, bobot invalid, dan nilai sama. Jangan mengubah hasil acuan untuk menutupi kesalahan algoritma.
+Pisahkan fungsi SAW dari UI. Gunakan fixture hanya di test otomatis dan jangan tampilkan sebagai hasil aplikasi. Uji benefit/cost, pembobotan, preferensi, peringkat, nilai kosong, pembagian nol, bobot invalid, dan nilai sama. Jangan mengubah expected result untuk menutupi kesalahan algoritma.
 
 ### F — Rekomendasi dan riwayat
 Tampilkan peringkat, nilai akhir, alasan berbasis kriteria, detail perhitungan, serta penyimpanan/pembukaan riwayat. Hasil harus dapat ditelusuri.
@@ -64,7 +64,7 @@ Output: normalisasi, nilai terbobot, preferensi, peringkat/aturan seri, dan pesa
 Tolak nilai hilang/non-numerik; hindari pembagian nol; definisikan perilaku jika nilai suatu kriteria seragam; gunakan presisi internal penuh; skor SAW bukan probabilitas atau jaminan hasil masakan.
 
 ## 6. Strategi Data dan Integrasi
-Entitas rencana: bagian daging, jenis masakan, kriteria/bobot, nilai alternatif per konteks, hasil/peringkat, akun/peran jika diterapkan, dan riwayat. Jangan mengunci skema sebelum backend dipilih. Pisahkan DEMO dari produksi; jangan menyimpan secret di front-end; otorisasi harus ditegakkan server; simpan snapshot parameter agar riwayat lama tetap dapat ditinjau. Adapter data sementara harus terisolasi dan dapat diganti.
+Entitas: bagian daging, jenis masakan, kriteria/bobot, nilai alternatif per konteks, hasil/peringkat, akun/peran, dan riwayat. Jangan menyimpan secret di front-end; otorisasi harus ditegakkan server; simpan snapshot parameter agar riwayat lama tetap dapat ditinjau. Frontend menggunakan backend sebagai satu-satunya sumber data.
 
 ## 7. Pengujian
 | Area | Pengujian |
@@ -86,8 +86,7 @@ Kebutuhan fase terpenuhi; build/pemeriksaan relevan berhasil; error kritis ditan
 Baca hanya SOT relevan; jangan implementasikan semua fase dalam satu prompt; satu target/batasan/kriteria per eksekusi; periksa file sebelum edit; hindari inspeksi ulang tanpa alasan; jangan ulangi pekerjaan terverifikasi; laporkan ringkas perubahan, file, pengujian, kendala, keputusan; berhenti dan tunggu persetujuan.
 
 ## 10. Risiko dan Mitigasi
-- Backend belum ditetapkan: tunda integrasi persisten sampai disetujui.
-- Nilai/bobot belum tersedia: gunakan DEMO dengan hasil acuan, bukan klaim penelitian final.
+- Nilai/bobot belum tersedia: biarkan database kosong sampai dataset sumber ditetapkan dan ditinjau.
 - Perubahan data memengaruhi riwayat: simpan snapshot.
 - Kebutuhan berubah: revisi PRD dan minta persetujuan.
 - Token terbatas: tugas kecil.
@@ -105,4 +104,4 @@ Baca hanya SOT relevan; jangan implementasikan semua fase dalam satu prompt; sat
 Persetujuan hanya berlaku untuk fase yang disebut.
 
 ## 12. Di Luar Rencana
-Backend spesifik sebelum inspeksi/persetujuan; e-commerce/pembayaran/pengiriman; AI/ML di luar PRD; migrasi/penghapusan tanpa izin; deployment sebelum konfigurasi, keamanan, dan pengujian disetujui.
+E-commerce/pembayaran/pengiriman; AI/ML di luar PRD; migrasi/penghapusan data tanpa izin. Deployment tetap perlu konfigurasi production dan smoke test.

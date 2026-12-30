@@ -132,7 +132,6 @@ export default function AdminLayout({ currentPath, onNavigate, onLogout, title =
               <Menu size={20} />
             </button>
             <h2 className="topbar-title">{title}</h2>
-            {!storageAdapter.isRemote() && <span className="badge-demo desktop-only">ADMIN DEMO</span>}
           </div>
 
           <div className="topbar-right">

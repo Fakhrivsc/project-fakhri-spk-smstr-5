@@ -1,4 +1,4 @@
-@import './tokens.css';
+﻿@import './tokens.css';
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -152,7 +152,7 @@ input, select, textarea {
   }
 }
 
-.badge-demo {
+.badge-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;

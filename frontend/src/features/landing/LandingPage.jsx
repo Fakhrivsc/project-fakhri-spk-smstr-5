@@ -25,9 +25,8 @@ import { storageAdapter } from '../../services/storageAdapter';
 import { useToast } from '../../components/feedback/ToastContext';
 import {
   HERO_IMAGE,
-  RECIPE_IMAGES,
-  BEEF_CUT_IMAGES,
-  SAW_CRITERIA_INFO,
+  getRecipeImage,
+  getBeefCutImage,
   SYSTEM_WORKFLOW_STEPS,
   SYSTEM_ADVANTAGES
 } from './landingData';
@@ -37,6 +36,7 @@ export default function LandingPage({ onNavigate }) {
   const { showToast } = useToast();
   const recipes = storageAdapter.getRecipes();
   const beefCuts = storageAdapter.getBeefCuts();
+  const criteria = storageAdapter.getCriteria();
 
   const handleSelectRecipe = (recipe) => {
     localStorage.setItem('beefchoice_selected_recipe', JSON.stringify(recipe));
@@ -126,87 +126,22 @@ export default function LandingPage({ onNavigate }) {
               </div>
             </div>
 
-            {/* Kolom Kanan: Interactive Live Showcase Card */}
             <div className="hero-showcase-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Award size={18} color="var(--color-primary-red)" />
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#E5E7EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Simulasi Rekomendasi SAW
-                  </span>
-                </div>
-                <span className="badge-demo">CONTOH NYATA</span>
-              </div>
-
-              <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-                <div
-                  style={{
-                    width: 72,
-                    height: 72,
-                    borderRadius: '14px',
-                    overflow: 'hidden',
-                    flexShrink: 0,
-                    border: '2px solid rgba(229, 72, 82, 0.4)',
-                  }}
-                >
-                  <SafeImage
-                    src={RECIPE_IMAGES['recipe-1']}
-                    alt="Rendang Daging"
-                    aspectRatio="1/1"
-                    fallbackTitle="Rendang"
-                  />
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Award size={20} color="var(--color-primary-red)" />
                 <div>
-                  <span style={{ fontSize: '12px', color: '#9CA3AF' }}>Olahan Masakan:</span>
-                  <h4 style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF' }}>Rendang Daging Sapi</h4>
-                  <span style={{ fontSize: '12px', color: '#FFA4A9' }}>Metode: Slow Cooking (3-5 jam)</span>
+                  <strong style={{ color: '#FFFFFF' }}>Data dari backend</strong>
+                  <p style={{ color: '#D1D5DB', fontSize: '13px', marginTop: '4px' }}>Katalog dan hasil rekomendasi mengikuti data yang dikelola admin.</p>
                 </div>
               </div>
-
-              {/* Box Pemenang */}
-              <div
-                style={{
-                  backgroundColor: 'rgba(229, 72, 82, 0.1)',
-                  border: '1px solid rgba(229, 72, 82, 0.35)',
-                  borderRadius: '14px',
-                  padding: '16px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-primary-red)', backgroundColor: '#FFFFFF', padding: '2px 6px', borderRadius: '4px' }}>
-                      RANK 1
-                    </span>
-                    <span style={{ fontSize: '12px', color: '#D1D5DB' }}>Potongan Terbaik:</span>
-                  </div>
-                  <strong style={{ fontSize: '15px', color: '#FFFFFF' }}>Paha Belakang (Round) - A5</strong>
-                  <p style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>Daging padat berserat kokoh, tahan ungkep lama.</p>
-                </div>
-                <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: '11px', color: '#9CA3AF', textTransform: 'uppercase' }}>Nilai Preferensi (V)</span>
-                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#FFA4A9', fontFamily: 'monospace' }}>
-                    0,7800
-                  </div>
-                </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div><span style={{ color: '#D1D5DB', fontSize: '12px' }}>Jenis masakan</span><strong style={{ display: 'block', color: '#FFFFFF', fontSize: '22px' }}>{recipes.length}</strong></div>
+                <div><span style={{ color: '#D1D5DB', fontSize: '12px' }}>Alternatif daging</span><strong style={{ display: 'block', color: '#FFFFFF', fontSize: '22px' }}>{beefCuts.length}</strong></div>
               </div>
-
-              <Button
-                variant="primary"
-                size="sm"
-                fullWidth
-                iconRight={ArrowRight}
-                onClick={() => {
-                  const rendang = recipes.find((r) => r.id === 'recipe-1') || recipes[0];
-                  handleSelectRecipe(rendang);
-                }}
-              >
-                Analisis Rendang dengan SAW Sekarang
+              <Button variant="primary" size="sm" fullWidth iconRight={ArrowRight} onClick={() => onNavigate(recipes.length ? '#/recipes' : '#/admin/login')}>
+                {recipes.length ? 'Pilih masakan' : 'Masuk untuk mengelola data'}
               </Button>
-            </div>
-          </div>
+            </div>          </div>
         </div>
       </section>
 
@@ -223,12 +158,12 @@ export default function LandingPage({ onNavigate }) {
               Keputusan Memasak yang Tepat Dimulai dari Karakteristik Daging
             </h2>
             <p className="section-subheading">
-              Memasak bukan sekadar resep bumbu. Setiap bagian karkas sapi memiliki jaringan serat, lemak, dan kolagen berbeda yang menentukan kelezatan masakan. BeefChoice menilai 4 kriteria utama secara matematis:
+              Admin mengelola kriteria, atribut, dan bobot yang digunakan dalam perhitungan. Rincian yang tampil di bawah berasal dari konfigurasi backend.
             </p>
           </div>
 
           <div className="landing-criteria-grid">
-            {SAW_CRITERIA_INFO.map((crit) => (
+            {criteria.map((crit) => (
               <div key={crit.code} className="criteria-card-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Badge variant={crit.attribute === 'Benefit' ? 'success' : 'warning'}>
@@ -243,14 +178,15 @@ export default function LandingPage({ onNavigate }) {
                     {crit.name}
                   </h3>
                   <span style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
-                    Fokus: {crit.tag}
+                    Bobot {(Number(crit.weight) * 100).toLocaleString('id-ID')}%
                   </span>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                  {crit.desc}
+                  {crit.description || crit.scale}
                 </p>
               </div>
             ))}
+            {criteria.length === 0 && <p className="section-subheading">Kriteria penilaian belum tersedia.</p>}
           </div>
         </div>
       </section>
@@ -289,12 +225,11 @@ export default function LandingPage({ onNavigate }) {
               >
                 {/* Foto Masakan dengan SafeImage */}
                 <SafeImage
-                  src={RECIPE_IMAGES[recipe.id]}
+                  src={getRecipeImage(recipe)}
                   alt={recipe.name}
                   aspectRatio="16/10"
                   category="recipe"
                   fallbackTitle={recipe.name}
-                  badge={storageAdapter.isRemote() ? null : <span className="badge-demo">DEMO</span>}
                 />
 
                 {/* Konten Card */}
@@ -424,7 +359,7 @@ export default function LandingPage({ onNavigate }) {
               >
                 {/* Foto Potongan Daging */}
                 <SafeImage
-                  src={BEEF_CUT_IMAGES[cut.id]}
+                  src={getBeefCutImage(cut)}
                   alt={cut.name}
                   aspectRatio="4/3"
                   category="cut"
@@ -577,7 +512,7 @@ export default function LandingPage({ onNavigate }) {
                     backdropFilter: 'blur(8px)',
                   }}
                 >
-                  Buka Panel Admin{storageAdapter.isRemote() ? '' : ' (DEMO)'}
+                  Buka Panel Admin
                 </Button>
               </div>
             </div>

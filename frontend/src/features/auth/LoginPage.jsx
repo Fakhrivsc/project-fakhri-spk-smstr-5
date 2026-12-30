@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChefHat, Lock, User, Eye, EyeOff, LogIn, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ChefHat, Eye, EyeOff, LogIn, ArrowLeft } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { Card, CardHeader, CardBody, CardFooter } from '../../components/ui/Card';
 import { Input, Badge } from '../../components/ui/Input';
@@ -8,8 +8,8 @@ import { useToast } from '../../components/feedback/ToastContext';
 
 export default function LoginPage({ onNavigate }) {
   const { showToast } = useToast();
-  const [username, setUsername] = useState(() => storageAdapter.isRemote() ? '' : 'admin');
-  const [password, setPassword] = useState(() => storageAdapter.isRemote() ? '' : 'admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -84,26 +84,6 @@ export default function LoginPage({ onNavigate }) {
         <Card>
           <form onSubmit={handleSubmit}>
             <CardBody style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {!storageAdapter.isRemote() && <div
-                style={{
-                  padding: '12px',
-                  backgroundColor: 'var(--color-soft-red)',
-                  borderRadius: 'var(--radius-input)',
-                  border: '1px solid #F8D2D4',
-                  fontSize: 'var(--font-size-xs)',
-                  color: 'var(--color-charcoal)',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '8px',
-                }}
-              >
-                <ShieldCheck size={18} color="var(--color-primary-red)" style={{ flexShrink: 0, marginTop: 1 }} />
-                <div>
-                  <strong>Kredensial Akun DEMO:</strong><br />
-                  Username: <code style={{ color: 'var(--color-primary-red)' }}>admin</code> | Kata Sandi: <code style={{ color: 'var(--color-primary-red)' }}>admin123</code>
-                </div>
-              </div>}
-
               {error && (
                 <div
                   style={{
