@@ -18,6 +18,7 @@ createPool({
   password: config.database.password,
   database: config.database.name,
   connectionLimit: config.database.connectionLimit,
+  ssl: config.database.ssl,
 });
 
 const server = createApp(config).listen(config.port, () => {
